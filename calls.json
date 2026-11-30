@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-11-30T10:18:55.968Z",
+  "updated": "2026-11-30T10:19:05.060Z",
   "calls": [
     {
       "id": 4,
@@ -669,6 +669,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-292a3150c7",
+      "proposedOn": "2026-11-30"
+    },
+    {
+      "id": 1796033945058,
+      "title": "Emmanuel College Artist Residency 2027 — Social Practice (Boston)",
+      "org": "Emmanuel College Art Department",
+      "deadline": "2026-12-18",
+      "status": "curious",
+      "url": "https://www.ecartistresidency.com/apply",
+      "notes": "Proposta scraper 2026-11-30\nresidency · Æ / Passèggi Sonori\nMoney: Nessuna application fee indicata. Stipendio 1.500 USD, fino a 1.000 USD extra per viaggio e visto per internazionali, alloggio in dormitorio; materiali, vitto e trasporti locali a carico dell'artista; obbligo di donare un'opera al college.\nEligibility: Artisti individuali affermati o emergenti, internazionali ammessi con visto e inglese conversazionale. Esclusi gli iscritti a un programma accademico: VERIFY con il master IUAV in corso.\nSforzo medio — PDF unico con CV, statement, 20 immagini e proposta, via email; scadenza 18/12/2026 ore 23:59 EST. La categoria Social Practice è dato solo da aggregatore (On the Move): la pagina dell'organizzatore non la descrive. Ritorno economico basso per sei settimane negli USA.",
+      "fit": "Medium — Una delle quattro residenze estive è dedicata alla social practice: sei settimane a Boston con mostra finale; il lavoro partecipativo e d'ascolto risponde alla categoria, ma il formato è da campus e senza rete esterna in estate.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-a69166c462",
       "proposedOn": "2026-11-30"
     }
   ],
