@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-11-30T10:19:05.060Z",
+  "updated": "2026-11-30T10:19:13.002Z",
   "calls": [
     {
       "id": 4,
@@ -686,6 +686,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-a69166c462",
+      "proposedOn": "2026-11-30"
+    },
+    {
+      "id": 1796033953001,
+      "title": "IRIS. Pratiche della relazione — open call residenze 2027, Casa degli Artisti (Milano)",
+      "org": "Casa degli Artisti, Milano",
+      "deadline": "2026-12-31",
+      "status": "curious",
+      "url": "https://www.casadegliartisti.org/open-call-casa-degli-artisti/",
+      "notes": "Proposta scraper 2026-11-30\nresidency · Æ / Passèggi Sonori\nMoney: Nessuna quota indicata. Contributo complessivo di 20.000 € ripartito tra i progetti selezionati (quota individuale non indicata), spazio di lavoro, supporto a ricerca, produzione e restituzioni; alloggio e rimborsi non indicati.\nEligibility: Nessun limite di età, residenza o carriera indicato; ammessi singoli, collettivi, curatori, ricercatori ed enti. Richiesta presenza a Casa degli Artisti; cicli 21/4–metà settembre 2027 o metà settembre 2027–metà gennaio 2028.\nSforzo medio — descrizione della pratica, domanda di ricerca, relazioni attivate e quattro domande guida; lettere di supporto di partner (es. Mare Culturale Urbano) valutate positivamente. Ora della scadenza non indicata. Workshop preparatori feb–mar 2027.",
+      "fit": "High — Residenza a Milano sull'arte come pratica di relazione contro solitudine e disconnessione sociale, aperta a ogni disciplina con il suono citato esplicitamente; premia proposte in cui la relazione è ciò che l'opera produce, cioè il cuore della pratica partecipativa milanese (Mare Culturale Urbano, Piccolo Teatro).",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-34a10064cc",
       "proposedOn": "2026-11-30"
     }
   ],
