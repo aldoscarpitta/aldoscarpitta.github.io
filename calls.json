@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-11-30T10:15:43.376Z",
+  "updated": "2026-11-30T10:18:55.968Z",
   "calls": [
     {
       "id": 4,
@@ -653,6 +653,23 @@
       "dateApprox": false,
       "recurs": null,
       "history": []
+    },
+    {
+      "id": 1796033935967,
+      "title": "Vene.Re — Centro di Residenza del Veneto, tre residenze di ricerca 2027",
+      "org": "Vene.Re — Centro di Residenza del Veneto",
+      "deadline": "2026-12-15",
+      "status": "curious",
+      "url": "https://www.centroresidenzaveneto.it/images/bandi/call_residenze_venere_2027.pdf",
+      "notes": "Proposta scraper 2026-11-30\nresidency · Live\nMoney: Nessuna quota indicata. Compenso 2.000 € netti per solista o gruppo fino a 2 persone (3.000 € per 3–5), alloggio coperto; viaggi e vitto inclusi nel compenso.\nEligibility: Artisti singoli, compagnie o collettivi con almeno due anni di esperienza professionale; nessun limite d'età (solo la residenza trampolino è under 35). Categoria regionale/nazionale/europea scelta in base alla residenza artistica: categoria nazionale.\nSforzo medio — progetto di ricerca nuovo tramite form online; scadenza oggi+15 giorni esatti, ora non indicata. Residenze e presentazioni entro il 31/12/2027 a Rovigo, Bassano o Vicenza. Esiti entro il 28/02/2027.",
+      "fit": "Medium — Residenza di ricerca di 15 giorni per teatro, danza, musica e arti performative con due presentazioni pubbliche e possibili attività con le comunità locali; adatta a sviluppare un lavoro live (piano microfonato + modulare) o un formato partecipativo, ma il bando è orientato alle arti sceniche.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-292a3150c7",
+      "proposedOn": "2026-11-30"
     }
   ],
   "dismissed": [
