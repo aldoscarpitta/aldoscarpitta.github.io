@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-11-30T10:19:13.002Z",
+  "updated": "2026-12-07T12:15:34.575Z",
   "calls": [
     {
       "id": 4,
@@ -254,21 +254,6 @@
           "outcome": "skipped"
         }
       ]
-    },
-    {
-      "id": 1790623227285,
-      "title": "Institute for X Radio",
-      "org": "",
-      "deadline": "2026-12-01",
-      "status": "interested",
-      "url": "about:home",
-      "notes": "",
-      "fit": "",
-      "lockedUntil": null,
-      "lockNote": "",
-      "dateApprox": false,
-      "recurs": null,
-      "history": []
     },
     {
       "id": 1792173431018,
