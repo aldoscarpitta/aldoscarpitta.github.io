@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-15T16:37:28.569Z",
+  "updated": "2026-12-15T16:37:31.902Z",
   "calls": [
     {
       "id": 4,
@@ -738,6 +738,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-d32ef350bf",
+      "proposedOn": "2026-12-15"
+    },
+    {
+      "id": 1797352651901,
+      "title": "ForesTEEN Academy 2027 — Segni d'infanzia, Isola del Giglio",
+      "org": "Segni d'infanzia (SEGNI Festival, Mantova) — progetto Creative Europe ForesTEEN",
+      "deadline": "2027-02-22",
+      "status": "curious",
+      "url": "https://www.segnidinfanzia.org/en/news/take-part-in-the-foresteen-academy-on-the-island-of-giglio/",
+      "notes": "Proposta scraper 2026-12-14\ntraining · practice development / Playground\nMoney: Nessuna quota indicata. Per gli over 25 vitto e alloggio coperti e viaggio coperto in parte secondo ruolo e provenienza (dato solo da aggregatore: la pagina dell'organizzatore non indica costi né coperture).\nEligibility: Aperta a operatori culturali, artisti, tecnici, insegnanti e genitori, oltre ai teen 15–25; nessun limite d'età per i professionisti. PASS.\nSforzo basso — form online. Scadenza 22/2 ore 12:00 CET (anno non scritto sulla pagina, il programma è 2027). Ultima edizione con finanziamento confermato.",
+      "fit": "Medium — Quattro giorni (21–25/4/2027) su natura e arti performative al Giglio con walking discussions e performance site-specific, aperti anche ad artisti e operatori culturali adulti. Il valore principale è la relazione con Segni d'infanzia, rete chiave per i festival rivolti all'infanzia (Playground) e in Toscana; il target centrale però sono i ragazzi 15–25, non la prima infanzia.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-21ef210095",
       "proposedOn": "2026-12-15"
     }
   ],
