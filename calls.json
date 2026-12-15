@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-15T16:27:29.335Z",
+  "updated": "2026-12-15T16:29:19.514Z",
   "calls": [
     {
       "id": 4,
@@ -685,6 +685,21 @@
       "deadline": "2026-12-23",
       "status": "curious",
       "url": "https://ilsonar.it/dettagliannuncio.php?id=733",
+      "notes": "",
+      "fit": "",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": []
+    },
+    {
+      "id": 1797352159511,
+      "title": "～ eLeMenti: un percorso di ricerca e creazione per giovani artisti e videomaker della Romagna ♫ — Giovazoom - Portale Giovani Emilia-Romagna",
+      "org": "",
+      "deadline": "2026-12-31",
+      "status": "observe",
+      "url": "https://www.giovazoom.emr.it/it/smarter/gaer/progetti/costellazione-terza-edizione-2026-2027/elementi-ricerca-azioni-artisti-romagna",
       "notes": "",
       "fit": "",
       "lockedUntil": null,
