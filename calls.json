@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-15T16:29:19.514Z",
+  "updated": "2026-12-15T16:30:51.846Z",
   "calls": [
     {
       "id": 4,
@@ -700,6 +700,21 @@
       "deadline": "2026-12-31",
       "status": "observe",
       "url": "https://www.giovazoom.emr.it/it/smarter/gaer/progetti/costellazione-terza-edizione-2026-2027/elementi-ricerca-azioni-artisti-romagna",
+      "notes": "",
+      "fit": "",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": []
+    },
+    {
+      "id": 1797352251844,
+      "title": "Open Call IRIS | Casa degli Artisti - Milano",
+      "org": "",
+      "deadline": "2027-01-11",
+      "status": "interested",
+      "url": "https://www.casadegliartisti.org/open-call/iris-pratiche-della-relazione/",
       "notes": "",
       "fit": "",
       "lockedUntil": null,
