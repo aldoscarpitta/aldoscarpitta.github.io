@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-15T16:35:35.490Z",
+  "updated": "2026-12-15T16:37:24.519Z",
   "calls": [
     {
       "id": 4,
@@ -705,6 +705,23 @@
       "dateApprox": false,
       "recurs": null,
       "history": []
+    },
+    {
+      "id": 1797352644518,
+      "title": "George Town Festival 2027 — International Open Call (Penang)",
+      "org": "George Town World Heritage Incorporated (GTWHI)",
+      "deadline": "2026-12-31",
+      "status": "curious",
+      "url": "https://gtwhi.com.my/george-town-festival/",
+      "notes": "Proposta scraper 2026-12-14\nfestival · Live / participatory\nMoney: Si presenta un budget con le spese che si chiedono al festival; secondo On the Move il festival copre viaggio internazionale, alloggio, vitto, trasporti locali e permesso PUSPAL (dato solo da aggregatore: la pagina dell'organizzatore non indica cachet né coperture). Nessuna application fee indicata.\nEligibility: Artisti, gruppi e organizzazioni, malesi e internazionali; nessun altro requisito sulla pagina. PASS.\nSforzo medio — proposta con budget secondo le linee guida (https://shorturl.at/hMX2I). Fuso orario della scadenza non indicato (presumibilmente ora della Malesia, UTC+8). Festival 6–15/8/2027.",
+      "fit": "Medium — Call per proposte di programma su qualunque linguaggio, con Music & Sound esplicitamente incluso; tema 2027 'Adanya Bersama' (coesistenza), adatto a un set live o a una sessione di ascolto partecipata. Nessun legame con la Malesia: il ritorno dipende dalla copertura del viaggio.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-ac0d22849d",
+      "proposedOn": "2026-12-15"
     }
   ],
   "dismissed": [
