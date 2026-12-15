@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-15T16:11:09.641Z",
+  "updated": "2026-12-15T16:19:49.846Z",
   "calls": [
     {
       "id": 4,
@@ -655,6 +655,21 @@
       "deadline": "2026-12-30",
       "status": "curious",
       "url": "https://gtwhi.com.my/wp-content/uploads/2026/11/CALL-FOR-PROPOSALS_-GEORGE-TOWN-FESTIVAL-2027-PROGRAMMING-2.pdf",
+      "notes": "",
+      "fit": "",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": []
+    },
+    {
+      "id": 1797351589843,
+      "title": "Residency 2027 - ligeti center",
+      "org": "",
+      "deadline": "2027-01-09",
+      "status": "curious",
+      "url": "https://ligeti-zentrum.de/residency-2027/",
       "notes": "",
       "fit": "",
       "lockedUntil": null,
