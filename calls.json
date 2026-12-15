@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-15T16:05:23.711Z",
+  "updated": "2026-12-15T16:07:30.859Z",
   "calls": [
     {
       "id": 4,
@@ -625,6 +625,21 @@
       "deadline": "2026-12-22",
       "status": "curious",
       "url": "https://www.teatroecritica.net/2026/11/residenza-poietica-vi-a-torino-open-call-per-collettivi-under-35-tra-poesia-e-linguaggi-performativi/",
+      "notes": "",
+      "fit": "",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": []
+    },
+    {
+      "id": 1797350850857,
+      "title": "Risonanze Lab, formazione gratuita in mediazione culturale e progettazione partecipativa con esperienza pagata 1.000 euro - teatroecritica",
+      "org": "",
+      "deadline": "2026-12-15",
+      "status": "curious",
+      "url": "https://www.teatroecritica.net/2026/12/risonanze-lab-formazione-gratuita-in-mediazione-culturale-e-progettazione-partecipativa-con-esperienza-pagata-1-000-euro/",
       "notes": "",
       "fit": "",
       "lockedUntil": null,
