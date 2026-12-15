@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-15T16:37:24.519Z",
+  "updated": "2026-12-15T16:37:28.569Z",
   "calls": [
     {
       "id": 4,
@@ -721,6 +721,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-ac0d22849d",
+      "proposedOn": "2026-12-15"
+    },
+    {
+      "id": 1797352648568,
+      "title": "Giovane Fotografia Italiana #14 — Premio Luigi Ghirri 2027 'RETI/NETWORKS'",
+      "org": "Comune di Reggio Emilia con GAI — Fotografia Europea",
+      "deadline": "2027-01-06",
+      "status": "curious",
+      "url": "https://www.giovaniartisti.it/open-call-gfi14-premio-luigi-ghirri-2027",
+      "notes": "Proposta scraper 2026-12-14\nprize · Dysographies\nMoney: Partecipazione gratuita. Premio di produzione per i sette selezionati (importo non indicato) e mostra a Fotografia Europea 2027.\nEligibility: VERIFY età: clausola 'nate e nati dopo il 22 aprile 1991', quindi ammesso solo se il compleanno è dopo il 22 aprile. Cittadinanza italiana: PASS. Un solo progetto per candidato.\nSforzo medio — progetto fotografico con testo sul tema. Ora della scadenza non indicata sulla pagina letta.",
+      "fit": "Medium — Premio di produzione e mostra collettiva dentro Fotografia Europea 2027 per sette progetti fotografici: visibilità istituzionale utile a Dysographies. Il tema 'RETI/NETWORKS' non è ovvio per una serie di tramonti astratti e andrebbe argomentato.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-d32ef350bf",
       "proposedOn": "2026-12-15"
     }
   ],
