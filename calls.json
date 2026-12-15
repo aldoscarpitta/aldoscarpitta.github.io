@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-15T16:07:30.859Z",
+  "updated": "2026-12-15T16:11:09.641Z",
   "calls": [
     {
       "id": 4,
@@ -640,6 +640,21 @@
       "deadline": "2026-12-15",
       "status": "curious",
       "url": "https://www.teatroecritica.net/2026/12/risonanze-lab-formazione-gratuita-in-mediazione-culturale-e-progettazione-partecipativa-con-esperienza-pagata-1-000-euro/",
+      "notes": "",
+      "fit": "",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": []
+    },
+    {
+      "id": 1797351069639,
+      "title": "CALL FOR PROPOSALS: GEORGE TOWN FESTIVAL 2027 PROGRAMMING - CALL-FOR-PROPOSALS_-GEORGE-TOWN-FESTIVAL-2027-PROGRAMMING-2.pdf",
+      "org": "",
+      "deadline": "2026-12-30",
+      "status": "curious",
+      "url": "https://gtwhi.com.my/wp-content/uploads/2026/11/CALL-FOR-PROPOSALS_-GEORGE-TOWN-FESTIVAL-2027-PROGRAMMING-2.pdf",
       "notes": "",
       "fit": "",
       "lockedUntil": null,
