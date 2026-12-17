@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-15T16:40:00.324Z",
+  "updated": "2026-12-17T23:01:58.158Z",
   "calls": [
     {
       "id": 4,
@@ -304,7 +304,7 @@
       "id": 1793546448027,
       "title": "Application – Berliner Künstlerprogramm des DAAD",
       "org": "",
-      "deadline": "2026-12-15",
+      "deadline": "2027-12-15",
       "status": "interested",
       "url": "https://www.berliner-kuenstlerprogramm.de/en/application/",
       "notes": "",
@@ -316,7 +316,13 @@
         "type": "annual-fixed",
         "pattern": ""
       },
-      "history": []
+      "history": [
+        {
+          "cycle": "2026-12-15",
+          "dateApplied": null,
+          "outcome": "skipped"
+        }
+      ]
     },
     {
       "id": 1794852931293,
