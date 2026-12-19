@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>San Leonardo: mappa degli attori</title>
+<meta name="claude:search" content="Interactive map and directory of associations, institutions, schools, migrant communities and places in a city neighbourhood, built to plan a participatory art process. Pins on a map, a filterable list of cards with descriptions and email contacts, and buttons to copy addresses. Like a stakeholder map or community asset map.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a);--card:light-dark(#ffffff,#151515);--mint:#b8f5d0;--band:light-dark(#b8f5d0,#0d0d0d);--bandink:light-dark(#0b0b0b,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:var(--bandink);padding:20px 16px 16px}
+.wrap{max-width:1400px;margin:0 auto}
+header h1{font-size:clamp(28px,4vw,46px);font-weight:700}
+header p{margin:8px 0 0;max-width:70ch;font-size:16px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14px}
+.stats b{font-family:"Space Grotesk",sans-serif;font-size:24px;display:block;line-height:1}
+</style>
+<header>
+ <div class="wrap">
+  <h1>Chi c’è a San Leonardo</h1>
+  <p>Associazioni, istituzioni, scuole, comunità e luoghi per il processo partecipativo MON-ART «Come suona il quartiere». Tocca un punto o una scheda per i dettagli e i contatti.</p>
+  <div class="stats" id="stats"></div>
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip[aria-pressed=false]{opacity:.45}
+.chip:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+select,input[type=search]{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-size:16px}
+input[type=search]{flex:1 1 200px}
+@media (max-width:900px){.bar{position:static}}
+label.ck{display:inline-flex;gap:6px;align-items:center;font-size:14px;min-height:44px}
+.btn{min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+</style>
+<div class="bar"><div class="wrap">
+ <div class="ctl" id="cats"></div>
+ <div class="ctl">
+  <input type="search" id="q" placeholder="Cerca nome, via, persona…" aria-label="Cerca">
+  <select id="prio" aria-label="Priorità">
+   <option value="3">Tutte le priorità</option>
+   <option value="1">Solo primo contatto</option>
+   <option value="2">Primo contatto + fase 2</option>
+  </select>
+  <select id="area" aria-label="Area">
+   <option value="all">Quartiere e città</option>
+   <option value="q">Solo nel quartiere</option>
+   <option value="c">Solo in città</option>
+  </select>
+  <label class="ck"><input type="checkbox" id="cm"> Segnalati dal Comune</label>
+  <button class="btn" id="copyAll" type="button">Copia email</button>
+  <span id="msg" role="status" style="font-size:14px;color:var(--mute)"></span>
+ </div>
+</div></div>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);max-width:1400px;margin:0 auto;gap:0}
+#mapbox{position:sticky;top:120px;height:calc(100vh - 140px);min-height:420px}
+#map{height:100%;background:light-dark(#f3f3f1,#1a1a1a)}
+#nomap{position:absolute;left:12px;right:12px;bottom:12px;z-index:500;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;display:none}
+#list{padding:12px 16px 40px;display:grid;gap:12px;align-content:start}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}#mapbox{position:relative;top:0;height:52vh;min-height:320px}}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);scroll-margin-top:130px}
+.card.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.card h3{font-size:20px;font-weight:700;cursor:pointer}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:13px}
+.tag{border-radius:999px;padding:2px 8px;border:1px solid var(--line)}
+.tag.cm{background:var(--mint);color:#0b0b0b;border-color:var(--mint)}
+.tag.p1{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card p{margin:6px 0}
+.role{color:var(--ink)}
+.role b{font-weight:600}
+.note{font-size:14px;color:var(--mute)}
+dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;margin:10px 0 0;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+.em{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mini{min-height:32px;padding:4px 10px;border:1px solid var(--line);background:transparent;border-radius:8px;cursor:pointer;font-size:13px}
+.leaflet-popup-content{font:14px/1.45 Inter,sans-serif}
+.lbl{background:transparent;border:0;box-shadow:none;font:600 12px Inter,sans-serif;color:#444}
+.lbl::before{display:none}
+</style>
+<main>
+ <div id="mapbox"><div id="map" role="region" aria-label="Mappa"></div><div id="nomap"></div></div>
+ <section id="list" aria-label="Elenco degli attori"></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:20px 16px 40px;font-size:14px;color:var(--mute)}
+footer .wrap{display:grid;gap:8px;max-width:90ch}
+</style>
+<footer><div class="wrap">
+ <p>Ricerca del 10–20 dicembre 2026 su fonti pubbliche (siti delle organizzazioni, Comune di Parma, Regione Emilia-Romagna, stampa locale) e sui contatti inviati dal Comune a Mimesis il 9 dicembre 2026. I punti tratteggiati sono posizioni approssimate. Le schede senza punto non hanno una sede verificata nel quartiere.</p>
+ <p id="privnote"></p>
+ <p>Coordinate: © OpenStreetMap contributors (Nominatim). Sfondo: © OpenStreetMap contributors, © CARTO.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const SHOW_PRIVATE = false;
+const DATA = [{"n": "Gruppo Medaglie d’Oro della Vetreria Bormioli Rocco APS", "c": "memoria", "p": 1, "a": "q", "ll": [44.81933, 10.33341], "ad": "Via San Leonardo 47, 1° piano (ex municipio di Cortile San Martino)", "pe": "Luciana Boschi, presidente", "em": ["info@medagliedorobrf.com", "medorobrf@gmail.com"], "ph": "331 1114436 (mar e ven 14:00–16:30)", "w": "http://www.medagliedorobrf.com", "d": "Associazione degli ex lavoratori Bormioli. Custodisce l’archivio aziendale, porta avanti la campagna per il Museo del Vetro e ha realizzato «Carezze di Vetro» (2024) dentro l’ex fabbrica.", "r": "Interlocutori primari: memoria del lavoro, testimonianze, mediazione verso BRF Property per l’accesso al Forno 1.", "no": "Consiglio direttivo 2024–2026 in scadenza: probabile rinnovo all’assemblea 2027.", "src": "Sito dell’associazione, 2026"}, {"n": "Amici della Biblioteca San Leonardo APS (ABSL)", "c": "memoria", "p": 1, "a": "q", "ll": [44.81948, 10.33366], "ad": "c/o Medaglie d’Oro, Via San Leonardo 47", "pe": "Giovanni Galli, presidente", "em": [], "ph": "", "w": "https://absl.it", "d": "Gestisce l’«Archivio partecipato di quartiere» (mappe, percorsi, interviste) e le passeggiate storiche; si batte per una biblioteca, che il quartiere non ha. Coordina il Tavolo Cultura San Leonardo (20–30 aderenti, tra cui associazioni tunisine, maliane e burkinabè).", "r": "Co-custode naturale dell’archivio sonoro; porta d’accesso al Tavolo Cultura e alle sue associazioni di migranti.", "no": "Email non pubblicata: scrivere via Facebook (bibliosanleonardo) o Instagram (amicibibliotecasanleonardo), o passare in sede.", "src": "absl.it, 2024"}, {"n": "Centro Studi Movimenti ETS", "c": "memoria", "p": 1, "a": "c", "ll": [44.78107, 10.34884], "ad": "Via Saragat 33/a", "pe": "", "em": ["info@csmovimenti.org", "centrostudimovimenti@gmail.com"], "ph": "348 3547228 (eventi, pomeriggio)", "w": "https://www.csmovimenti.org", "d": "Archivio e ricerca di storia sociale. Ha già raccolto testimonianze Bormioli («Voci di vetro», «La crepa nel vetro») e organizza le passeggiate cantate «Quartieri Partigiani» a San Leonardo.", "r": "Fonti orali esistenti da cui partire; metodo; ponte verso il Coro dei Malfattori e l’ANPI.", "no": "", "src": "csmovimenti.org, 2026"}, {"n": "Ex vetreria Bormioli Rocco / Forno 1", "c": "luoghi", "p": 1, "a": "q", "ll": [44.8185, 10.335], "ap": true, "ad": "Area tra via San Leonardo, via Paradigna, via Genova e via Bormioli Rocco (ingresso storico via San Leonardo 41)", "pe": "Proprietà: BRF Property S.p.A. (viale Mentana 27). Accesso tramite le Medaglie d’Oro.", "em": [], "ph": "", "w": "https://beniabbandonati.cultura.gov.it/beni/ex-vetreria-bormioli-rocco/", "d": "Circa 180.000 m², vincolata (decreti 2008 e 2012). Nel Forno 1 è rimasta l’«ultima colata» del 5 maggio 2004. Stato di conservazione «mediocre», rischio crolli segnalato dal 2011.", "r": "Luogo sonoro e simbolico centrale; possibile sede della restituzione, solo con permesso della proprietà e verifica di sicurezza.", "no": "Tre futuri in discussione (Museo/centro socioculturale, riuso privato, caserma dei Carabinieri): la restituzione non deve schierarsi.", "src": "MiC, registro beni abbandonati"}, {"n": "Lenz Fondazione / Lenz Teatro", "c": "cultura", "p": 1, "a": "q", "ll": [44.8127, 10.33208], "ad": "Via Pasubio 3/e", "pe": "Maria Federica Maestri, Francesco Pititto (direzione artistica)", "em": ["info@lenzfondazione.it"], "ph": "0521 270141", "w": "https://lenzfondazione.it", "d": "Teatro di ricerca nel quartiere dal 1988, in un’ex fabbrica conserviera. Festival Natura Dèi Teatri e incontri «ROOM» con le associazioni del quartiere.", "r": "Spazio di produzione e di restituzione al chiuso; un formato assembleare già esistente.", "no": "Il 18/11/2026 ha ospitato un incontro Giunta–residenti molto teso sulla sicurezza.", "src": "lenzfondazione.it, 2026"}, {"n": "WoPa – Workout Pasubio (ex Manzini)", "c": "cultura", "p": 1, "a": "q", "ll": [44.80967, 10.33194], "ad": "Via Palermo 6 / via Catania 1 (tra via Palermo e piazzale Rastelli)", "pe": "Paolo Lommi, presidente Fiorente coop. (segue entrambe le cooperative)", "em": ["presidente@fiorentecooperativa.it"], "ph": "", "w": "", "d": "Ex fabbrica Manzini rigenerata dal Comune e affidata, dopo co-programmazione e co-progettazione, alla Cooperativa Emc2. Distretto delle imprese creative.", "r": "Spazio per laboratori e restituzione sul confine stazione/quartiere.", "no": "Dentro la «zona rossa» prefettizia (fino al 31/3/2027).", "src": "Mail del Comune, 9/12/2026", "cm": true, "pv": {}}, {"n": "SPINA Offspace (Estatico ETS)", "c": "cultura", "p": 1, "a": "q", "ll": [44.8094, 10.3297], "ap": true, "ad": "Sottopasso della stazione, piano −2, lato Bologna (viale Paolo Borsellino). Sede Estatico: via Don Bosco 15/A", "pe": "Alice Busani (Estatico ETS)", "em": ["info@spinaoffspace.com", "info@estaticoets.com"], "ph": "0521 1800586 (Estatico)", "w": "https://www.spinaoffspace.com", "d": "Spazio d’arte nel tunnel della stazione: 19 mostre e 25 artisti nel primo anno, per un pubblico di passaggio che non frequenta musei.", "r": "Partner naturale se il lavoro tocca la stazione come confine («la stazione sempre un confine», Assessora Jacopozzi).", "no": "Martedì 22/12/2026, 19–24: primo compleanno (inaugurazione + festa), ingresso libero. Nella mail il nome compare come «Burani» e «Busani»: in firma è Busani.", "src": "Mail del Comune, 9/12/2026", "cm": true}, {"n": "Assessora Daria Jacopozzi – Comune di Parma", "c": "istituzioni", "p": 1, "a": "c", "ll": [44.80015, 10.33555], "ad": "Residenza Municipale, Strada Repubblica 1", "pe": "Daria Jacopozzi: Partecipazione, Terzo Settore, Quartieri, Pace, Comunità religiose, Cooperazione internazionale", "em": ["jacopozzi@comune.parma.it"], "ph": "0521 031949", "w": "https://www.comune.parma.it/it/servizi/patrocinio-e-accesso-agli-atti/richiesta-di-patrocinio-utilizzo-dello-stemma-del-comune", "d": "Ha già messo in rete il progetto (mail a Mimesis del 9/12). Il link porta alla richiesta di patrocinio del Comune.", "r": "Referente istituzionale; patrocinio; ponte verso Laboratorio di quartiere e comunità religiose.", "no": "", "src": "Mail del Comune, 9/12/2026", "cm": true}, {"n": "Eugenio De Caro – MIM Edizioni / Mimesis", "c": "istituzioni", "p": 1, "a": "c", "ll": null, "ad": "Ente ospitante della residenza", "pe": "Eugenio De Caro", "em": ["eugenio.decaro@mimesisedizioni.it"], "ph": "", "w": "", "d": "Ente ospitante MON-ART a Parma; destinatario dei contatti inviati dal Comune.", "r": "Mandato, aspettative per maggio, intestazione delle richieste (patrocinio, spazi).", "no": "", "src": "Mail del Comune, 9/12/2026"}, {"n": "Laboratorio di quartiere San Leonardo – Cortile San Martino", "c": "istituzioni", "p": 1, "a": "q", "ll": null, "ad": "Si riunisce alle Officine ON/OFF, Strada Naviglio Alto 4/1", "pe": "Ufficio Partecipazione del Comune", "em": [], "ph": "0521 40521 (centralino Comune)", "w": "https://parmapartecipa.comune.parma.it/assemblies/quartiere-SanLeonardo-CortileSanMartino", "d": "Organo di partecipazione del Comune che ha sostituito i Consigli dei cittadini volontari. Riunioni pubbliche; iscrizione online dai 16 anni.", "r": "Presentare il progetto presto; canale di legittimità; possibile patto di collaborazione per l’archivio.", "no": "", "src": "ParmaPartecipa, 2026"}, {"n": "Centro per le Famiglie – Laboratori Famiglia", "c": "sociale", "p": 2, "a": "c", "ll": null, "ad": "Comune di Parma (sede del Laboratorio Famiglia San Leonardo da verificare)", "pe": "Monica Manfredi, responsabile Laboratorio Famiglia (S.O. Genitorialità)", "em": ["m.manfredi@comune.parma.it", "centroperlefamiglie@comune.parma.it"], "ph": "0521 031070 (Centro per le Famiglie, fonte 2023)", "w": "", "d": "Rete comunale dei Laboratori Famiglia, gestiti da LiberaMente APS. Quello di San Leonardo ha un gruppo artistico che ha esposto alla Pilotta (giugno 2024).", "r": "Famiglie e genitori, anche di origine straniera, già abituati a lavorare con l’arte.", "no": "", "src": "Mail del Comune, 9/12/2026; Finestre sull’Arte", "cm": true}, {"n": "IBO Italia ODV-ETS", "c": "sociale", "p": 2, "a": "q", "ll": null, "ad": "Progetti nei parchi del quartiere e nelle scuole", "pe": "Ermelinda Pittelli", "em": [], "ph": "", "w": "", "d": "ONG di volontariato con progetti artistici e ambientali nei parchi e nelle scuole di San Leonardo: «San Leo Green» (dal 2022) e «Green UP!» (6 quartieri, campi del Corpo europeo di solidarietà).", "r": "Accesso ai parchi, alle scuole e a giovani volontari internazionali.", "no": "", "src": "Mail del Comune, 9/12/2026; portale europeo per i giovani", "cm": true, "pv": {}}, {"n": "Liceo Artistico Paolo Toschi", "c": "giovani", "p": 2, "a": "c", "ll": [44.80539, 10.32557], "ad": "Viale Paolo Toschi 1", "pe": "Elisabetta Botti, dirigente", "em": ["dirigente@liceotoschi.edu.it"], "ph": "0521 282270", "w": "", "d": "Liceo artistico con indirizzi Audiovisivo e multimedia, Teatro, Scenografia. Nel 2019 il concorso per il logo del Museo del Vetro con le Medaglie d’Oro.", "r": "Studenti di audiovisivo e teatro come co-autori della restituzione (percorsi PCTO).", "no": "Fuori quartiere.", "src": "Mail del Comune, 9/12/2026", "cm": true}, {"n": "Giampaolo Varani – Parma Equilibrium", "c": "cultura", "p": 3, "a": "c", "ll": null, "ad": "", "pe": "Giampaolo Varani, funambolo", "em": [], "ph": "", "w": "", "d": "Funambolo, progetto «Parma Equilibrium». Nessuna fonte pubblica trovata sul progetto.", "r": "Da capire: progetto, tempi e disponibilità per un’azione nello spazio pubblico.", "no": "", "src": "Mail del Comune, 9/12/2026", "cm": true, "pv": {}}, {"n": "Biblioteca monumentale di San Giovanni", "c": "cultura", "p": 3, "a": "c", "ll": [44.80283, 10.33196], "ad": "Piazzale San Giovanni 1 (Abbazia di San Giovanni Evangelista)", "pe": "", "em": [], "ph": "0521 1651508", "w": "https://parmawelcome.it/scheda/biblioteca-di-san-giovanni/", "d": "Biblioteca del monastero benedettino, visitabile su prenotazione.", "r": "Fuori quartiere, ma è un monastero vero: aggancio al tema MON-ART; possibile luogo di ascolto o di presentazione.", "no": "", "src": "Mail del Comune, 9/12/2026; museionline", "cm": true}, {"n": "CSAC – Università di Parma", "c": "istituzioni", "p": 2, "a": "c", "ll": [44.85627, 10.34736], "ad": "Abbazia di Valserena, via Viazza di Paradigna 1", "pe": "", "em": ["csac@unipr.it", "servizimuseali@csacparma.it"], "ph": "0521 903649", "w": "https://www.csacparma.it", "d": "Centro Studi e Archivio della Comunicazione, partner istituzionale di MON-ART.", "r": "Copia di sicurezza dell’archivio; legittimazione accademica.", "no": "", "src": "csacparma.it"}, {"n": "Centro Giovani Casa nel Parco – La Scuola del Fare", "c": "giovani", "p": 2, "a": "q", "ll": [44.81309, 10.34037], "ad": "Strada Naviglio Alto 4/1", "pe": "Marianna Domenica Zema (referente punto prestito)", "em": ["scuoladelfare@grupposcuola.it"], "ph": "389 5583856", "w": "https://www.comune.parma.it/it/vivere-parma/luoghi/giovani/centro-giovani-casa-nel-parco", "d": "Centro giovani del Comune (12–21 anni), gestito da Gruppo Scuola coop. soc.: aiuto compiti, sala prove, punto prestito.", "r": "Porta principale verso adolescenti e seconde generazioni.", "no": "", "src": "Comune di Parma"}, {"n": "Officine ON/OFF APS – FabLab Parma", "c": "cultura", "p": 2, "a": "q", "ll": [44.81342, 10.34064], "ad": "Strada Naviglio Alto 4/1", "pe": "", "em": ["info@officineonoff.com"], "ph": "0521 270841", "w": "https://officineonoff.com", "d": "Coworking, FabLab, studio di registrazione e corsi. Ospita le riunioni del Laboratorio di quartiere.", "r": "Costruzione di sonde e registratori; studio audio; sede di incontri.", "no": "", "src": "officineonoff.com, 2026"}, {"n": "Istituto Comprensivo Micheli", "c": "giovani", "p": 2, "a": "q", "ll": [44.816, 10.338], "ap": true, "ad": "Via Micheli 16/A (4 plessi; secondaria «L. Vicini» in via Milano)", "pe": "Chiara Palù, dirigente", "em": ["pric826004@istruzione.it"], "ph": "0521 780821", "w": "https://www.icmicheli.edu.it", "d": "Infanzia «I Delfini», primarie Micheli e San Leonardo, secondaria Vicini. Nel 2017 il progetto musicale «È il nostro tempo!» sul modello El Sistema.", "r": "Bambini e famiglie di tutte le provenienze; laboratori di ascolto in classe.", "no": "", "src": "Ministero dell’Istruzione"}, {"n": "Polo Sociale San Leonardo", "c": "sociale", "p": 2, "a": "q", "ll": [44.81175, 10.33806], "ad": "Via Verona 36/a", "pe": "", "em": ["st.sanleonardo@comune.parma.it"], "ph": "0521 218589", "w": "https://www.comune.parma.it/it/vivere-parma/luoghi/polo-sociale-1-san-leonardo", "d": "Servizi sociali di quartiere; coordina il Tavolo di Quartiere con un facilitatore Parmawelfare.", "r": "Anziani soli e famiglie appena arrivate.", "no": "", "src": "Comune di Parma"}, {"n": "Progetto Famiglia APS", "c": "sociale", "p": 2, "a": "q", "ll": [44.82243, 10.34224], "ad": "Via Traversante San Leonardo 9", "pe": "", "em": [], "ph": "", "w": "", "d": "Lavoro sociale di comunità tra San Leonardo e Cortile San Martino; progetti per preadolescenti e adolescenti («Connettiamoci», 2024) in rete con parrocchie, Casa nel Parco e scuole.", "r": "Rete educativa radicata nel quartiere.", "no": "Email non trovata: passare in sede o chiedere al Polo Sociale.", "src": "Regione Emilia-Romagna, bandi 2018–2024"}, {"n": "Intesa San Martino APS", "c": "sociale", "p": 3, "a": "q", "ll": null, "ad": "", "pe": "", "em": [], "ph": "", "w": "", "d": "«Consultami»: sportello di ascolto per famiglie e laboratorio apprendimenti nel quartiere (2024–25), con ACLI.", "r": "Famiglie con ragazzi; rete educativa.", "no": "Contatti da trovare via CSV Emilia.", "src": "Regione Emilia-Romagna, bandi 2024–25"}, {"n": "Comitato Anziani San Leonardo ODV", "c": "sociale", "p": 2, "a": "q", "ll": null, "ad": "", "pe": "", "em": [], "ph": "", "w": "", "d": "Volontariato degli anziani del quartiere, in rete con Intercral, ANCESCAO e Sant’Egidio.", "r": "Memoria orale degli anziani che non hanno lavorato in Bormioli.", "no": "Contatti da trovare via CSV Emilia.", "src": "Regione Emilia-Romagna, 2023–24"}, {"n": "Parrocchia di San Leonardo", "c": "culto", "p": 2, "a": "q", "ll": [44.81475, 10.33131], "ad": "Via San Leonardo 5", "pe": "Parroco (don Mauro Pongolini nel 2021, da verificare)", "em": ["parr.sanleonardo@libero.it"], "ph": "0521 781618", "w": "", "d": "Parrocchia storica; le sue sale ospitano assemblee del quartiere; aderisce al Tavolo Cultura.", "r": "Anziani del quartiere; campane e orari come paesaggio sonoro.", "no": "", "src": "Annuario diocesano"}, {"n": "Kwa Dunìa ODV – Migrantour Parma", "c": "migrazioni", "p": 1, "a": "c", "ll": null, "ad": "", "pe": "Francesca Bigliardi (Migrantour Parma)", "em": [], "ph": "", "w": "https://kwadunia.org", "d": "Da 30 anni lavora su dialogo interculturale. Migrantour: passeggiate guidate da cittadini migranti, con particolare attenzione a San Leonardo e Oltretorrente; in collaborazione con CIAC.", "r": "Il partner più vicino al metodo: le loro guide sono già camminatori che raccontano. Soundwalk co-condotte.", "no": "Email non trovata: Facebook kwaduniaintercultura, o tramite CIAC.", "src": "Regione Emilia-Romagna, bando 2025"}, {"n": "Centro Interculturale di Parma e provincia APS", "c": "migrazioni", "p": 1, "a": "c", "ll": [44.79389, 10.3421], "ad": "Via Bandini 6", "pe": "", "em": ["segreteria.parma@csvemilia.it"], "ph": "0521 228330 (CSV)", "w": "https://parma.csvemilia.it/associazione/centro-interculturale/", "d": "Snodo delle associazioni di migranti: corsi di italiano Penny Wirton, Coro Shosholoza, «Donne di qua e di là», «Orizzonti di Pace». Partner di Voce Nuova Tunisia, MANI, Giovani Musulmani d’Italia.", "r": "Porta verso le comunità; possibili co-performer (coro).", "no": "Indirizzo email proprio non pubblicato: si passa dalla segreteria CSV.", "src": "CSV Emilia, 2026"}, {"n": "CIAC – Centro Immigrazione Asilo e Cooperazione", "c": "migrazioni", "p": 2, "a": "c", "ll": [44.8004, 10.3264], "ap": true, "ad": "Sede operativa via Cavestro 14/A; sede legale viale Toscanini 2/A", "pe": "", "em": ["associazione@ciaconlus.org"], "ph": "0521 522080", "w": "https://www.ciaconlus.org", "d": "Accoglienza, asilo, sportelli legali. Co-promotore di Migrantour; più comunità di migranti hanno sede presso CIAC.", "r": "Richiedenti asilo e nuovi arrivi, con mediazione.", "no": "", "src": "ciaconlus.org"}, {"n": "CPIA Parma", "c": "migrazioni", "p": 2, "a": "c", "ll": null, "ad": "Sede da verificare", "pe": "Antonia Lusardi, dirigente", "em": ["PRMM07500A@istruzione.it"], "ph": "0521 1917221", "w": "https://www.cpiaparma.edu.it", "d": "Corsi di italiano per adulti stranieri e licenza media.", "r": "Laboratori di ascolto come pratica di lingua per chi è appena arrivato.", "no": "", "src": "Ministero dell’Istruzione"}, {"n": "Filipino Community of Parma and Provinces", "c": "migrazioni", "p": 2, "a": "c", "ll": null, "ad": "", "pe": "Presidente da verificare (Melchor Balba nel 2015–18)", "em": [], "ph": "", "w": "", "d": "Organizzazione ombrello di circa 29 gruppi filippini; i filippini sono la terza nazionalità straniera in città.", "r": "I residenti asiatici sono il 17,9% del quartiere e non hanno un canale associativo trovato: serve un referente.", "no": "Contatti aggiornati da chiedere al CIAC o al Consolato filippino di Milano.", "src": "Dipartimento Affari Esteri filippino"}, {"n": "Donne Migranti DOR", "c": "migrazioni", "p": 2, "a": "c", "ll": null, "ad": "", "pe": "Dorina Rosca, fondatrice", "em": [], "ph": "", "w": "", "d": "Associazione di donne migranti fondata a Parma da una cittadina moldava; ha promosso un monumento alla donna migrante.", "r": "Filone donne e lavoro di cura: badanti e lavoratrici moldave accanto alle operaie Bormioli.", "no": "Contatti da trovare.", "src": "Moldpres"}, {"n": "Associazioni tunisine (Voce Nuova Tunisia, Donne Tunisine)", "c": "migrazioni", "p": 2, "a": "c", "ll": null, "ad": "", "pe": "", "em": [], "ph": "", "w": "", "d": "Associazioni tunisine presenti nel Tavolo Cultura San Leonardo e nella rete del Centro Interculturale.", "r": "Famiglie del quartiere; donne.", "no": "Contatto tramite ABSL o Centro Interculturale.", "src": "ABSL; Regione Emilia-Romagna"}, {"n": "CSV Emilia – sede di Parma", "c": "sociale", "p": 3, "a": "c", "ll": [44.79368, 10.34238], "ad": "Via Bandini 6, 2° piano", "pe": "Lucia Piacentini, presidente", "em": ["segreteria.parma@csvemilia.it"], "ph": "0521 228330", "w": "https://parma.csvemilia.it", "d": "Centro servizi per il volontariato: anagrafe delle associazioni, comunicazione, volontari.", "r": "Trovare i contatti delle associazioni che non hanno un sito.", "no": "", "src": "CSV Emilia"}, {"n": "Coro dei Malfattori", "c": "cultura", "p": 2, "a": "c", "ll": null, "ad": "", "pe": "", "em": [], "ph": "", "w": "", "d": "Coro popolare e politico; co-curatore delle passeggiate «Quartieri Partigiani» a San Leonardo.", "r": "Possibili co-performer; repertorio di canti del lavoro.", "no": "Contatto tramite Centro Studi Movimenti.", "src": "csmovimenti.org, 2026"}, {"n": "Filctem CGIL Parma", "c": "memoria", "p": 3, "a": "c", "ll": [44.79231, 10.3031], "ad": "Via Casati Confalonieri 5/A", "pe": "Davide Doninotti, segretario generale", "em": ["filctem@cgilparma.it"], "ph": "0521 2979", "w": "https://www.cgilparma.it", "d": "Categoria sindacale del vetro (chimica, energia). Reti di pensionati (SPI).", "r": "Memoria sindacale e pensionati ex Bormioli; da invitare come testimoni, non come co-promotori.", "no": "", "src": "cgilparma.it"}, {"n": "Comunità Islamica di Parma e Provincia", "c": "culto", "p": 3, "a": "q", "ll": [44.81076, 10.3532], "ad": "Via Pietro Campanini 6", "pe": "", "em": ["islam.parma@gmail.com"], "ph": "", "w": "", "d": "Centro islamico ai margini del quartiere.", "r": "Approccio tramite Centro Interculturale o Giovani Musulmani d’Italia.", "no": "Stato attuale incerto: nel 2021 ne è stata segnalata la chiusura.", "src": "informafamiglie (non datato)"}, {"n": "Gurdwara Singh Sabha Parma", "c": "culto", "p": 3, "a": "q", "ll": [44.81032, 10.3579], "ad": "Via Mario Fantelli 17", "pe": "", "em": [], "ph": "", "w": "https://www.instagram.com/gurdwara_singh_sabha_parma/", "d": "Tempio sikh.", "r": "Comunità sud-asiatica.", "no": "Fonte non ufficiale (Instagram).", "src": "Instagram"}, {"n": "Parrocchia ortodossa romena SS. Zaccaria ed Elisabetta", "c": "culto", "p": 3, "a": "c", "ll": [44.80118, 10.31647], "ad": "Piazzale Picelli 1 (Oltretorrente)", "pe": "", "em": ["parma@mitropolia.eu"], "ph": "", "w": "", "d": "Parrocchia della comunità romena, la prima nazionalità straniera in città.", "r": "Residenti romeni e moldavi.", "no": "", "src": "Diocesi ortodossa romena"}, {"n": "Manifesto per San Leonardo", "c": "sociale", "p": 3, "a": "q", "ll": null, "ad": "", "pe": "Andrea Maestri, portavoce", "em": [], "ph": "", "w": "", "d": "Gruppo di residenti: lettere aperte su sicurezza, consumo di suolo e inquinamento acustico; partner degli incontri ROOM di Lenz.", "r": "Da trattare con cura; possibile alleato sul rumore come tema civico.", "no": "Contatto via Facebook.", "src": "ParmaDaily, 2026"}, {"n": "Impegno Sociale per il San Leonardo e Cortile San Martino", "c": "sociale", "p": 3, "a": "q", "ll": null, "ad": "", "pe": "Roberto Massa, presidente", "em": [], "ph": "", "w": "", "d": "Comitato di residenti centrato sulla sicurezza.", "r": "Da informare, non da mettere al centro.", "no": "", "src": "ParmaToday, 5/11/2026"}, {"n": "Fiorente Società Cooperativa Sociale", "c": "sociale", "p": 3, "a": "q", "ll": [44.81029, 10.34508], "ad": "Via Bassano del Grappa 10/B", "pe": "Paolo Lommi, presidente", "em": ["presidente@fiorentecooperativa.it"], "ph": "", "w": "", "d": "Cooperativa sociale del quartiere, legata a WoPa tramite il suo presidente.", "r": "Vedi WoPa.", "no": "", "src": "Mail del Comune; registro imprese", "cm": true}, {"n": "Chiesi Farmaceutici", "c": "istituzioni", "p": 3, "a": "q", "ll": [44.82385, 10.33557], "ad": "Via San Leonardo 96", "pe": "", "em": [], "ph": "", "w": "", "d": "Grande impresa del quartiere; aderisce al Tavolo Cultura San Leonardo.", "r": "Possibile sostegno economico o materiale.", "no": "", "src": "ABSL"}, {"n": "Zona rossa: stazione, via Palermo, via Pasubio", "c": "luoghi", "p": 2, "a": "q", "ll": [44.8106, 10.3318], "ap": true, "ad": "Via Palermo, Pasubio, Trento, Bologna, Marmolada, viale Bottego, viale Europa", "pe": "", "em": [], "ph": "", "w": "", "d": "Ordinanza prefettizia rinnovata dal 1/10/2026 al 31/3/2027.", "r": "Registrare solo di giorno, in gruppo, con una presenza visibile e spiegata; non registrare persone senza consenso.", "no": "", "src": "ParmaToday, 1/10/2026"}, {"n": "Parco del Naviglio", "c": "luoghi", "p": 2, "a": "q", "ll": [44.81489, 10.34084], "ad": "Tra via Paradigna, via Venezia e strada Naviglio Alto", "pe": "", "em": [], "ph": "", "w": "", "d": "Canale, ponte nuovo, giochi; già percorso dalle passeggiate del Laboratorio di quartiere («Mer(N)aviglioso», marzo 2026).", "r": "Acqua e voci: luogo per soundwalk e ascolto lento.", "no": "", "src": "ParmaPartecipa, 2026"}, {"n": "Parco dei Vetrai", "c": "luoghi", "p": 2, "a": "q", "ll": [44.8189, 10.32709], "ad": "", "pe": "", "em": [], "ph": "", "w": "", "d": "Il nome ricorda i vetrai; in riqualificazione con fondi ATUSS.", "r": "Tappa naturale di un percorso dalla fabbrica al quartiere.", "no": "", "src": "Regione Emilia-Romagna, ATUSS"}, {"n": "Parco Vilma Preti", "c": "luoghi", "p": 3, "a": "q", "ll": [44.81137, 10.33715], "ad": "", "pe": "", "em": [], "ph": "", "w": "", "d": "Sede della Festa di Quartiere (fine settembre).", "r": "Luogo d’incontro informale.", "no": "", "src": "OggiaParma, 2026"}, {"n": "Asse via Trento – via San Leonardo", "c": "luoghi", "p": 3, "a": "q", "ll": [44.8128, 10.3309], "ap": true, "ad": "", "pe": "", "em": [], "ph": "", "w": "", "d": "Spina commerciale del quartiere, negozi e strada multilingue.", "r": "Ascolto della vita quotidiana; negozianti come contatti informali.", "no": "", "src": "ParmaPartecipa, 2026"}];
+const CATS = {
+ memoria:["Memoria e lavoro","#d9480f"],
+ istituzioni:["Istituzioni","#495057"],
+ cultura:["Arte e cultura","#7048e8"],
+ giovani:["Giovani e scuole","#1c7ed6"],
+ migrazioni:["Migrazioni","#d6336c"],
+ sociale:["Sociale e famiglie","#2b8a3e"],
+ culto:["Luoghi di culto","#a07800"],
+ luoghi:["Luoghi e siti","#868e96"]
+};
+const PR = {1:"Primo contatto",2:"Fase 2",3:"Rete / da informare"};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+
+DATA.forEach((d,i) => {
+  d.id = i;
+  d.mails = [...(d.em||[]), ...(SHOW_PRIVATE && d.pv && d.pv.em ? d.pv.em : [])];
+  d.phone = [d.ph, SHOW_PRIVATE && d.pv && d.pv.ph ? d.pv.ph : ""].filter(Boolean).join(" · ");
+  d.hidden = !SHOW_PRIVATE && d.pv;
+});
+
+$("privnote").textContent = SHOW_PRIVATE
+  ? "Versione privata: include cellulari ed email personali condivisi dal Comune. Non pubblicarla così com’è."
+  : "Versione pubblica: cellulari ed email personali ricevuti privatamente non sono mostrati. Chiedili al team del progetto.";
+
+const on = new Set(Object.keys(CATS));
+$("cats").innerHTML = Object.entries(CATS).map(([k,[n,c]]) =>
+  `<button type="button" class="chip" data-c="${k}" aria-pressed="true"><i style="background:${c}"></i>${n}</button>`).join("");
+
+let map = null, layer = null, markers = {};
+if (window.L) {
+  map = L.map("map", {zoomControl:true, scrollWheelZoom:true}).setView([44.814,10.336], 15);
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light";
+  const tl = L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?"dark_all":"light_all"}/{z}/{x}/{y}{r}.png`, {
+    maxZoom: 19, subdomains: "abcd",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+  let loaded = false;
+  tl.on("tileload", () => { loaded = true; $("nomap").style.display = "none"; });
+  L.control.scale({imperial:false}).addTo(map);
+  setTimeout(() => {
+    if (loaded) return;
+    $("nomap").style.display = "block";
+    $("nomap").textContent = "Lo sfondo della mappa non si carica in questa anteprima. Si vede nella versione pubblicata su GitHub Pages o aprendo il file nel browser. Qui restano i punti, la scala e l’asse di via San Leonardo.";
+    L.polyline([[44.80935,10.32888],[44.81475,10.33131],[44.81744,10.33195],[44.81933,10.33341],[44.82385,10.33557]], {color:"#999",weight:4,dashArray:"2 6"}).addTo(map);
+    [["Stazione",44.80935,10.32888],["via San Leonardo",44.8214,10.3344],["Centro storico",44.8015,10.3290]].forEach(([t,a,b]) =>
+      L.tooltip({permanent:true,direction:"right",className:"lbl"}).setLatLng([a,b]).setContent(t).addTo(map));
+  }, 3500);
+  layer = L.layerGroup().addTo(map);
+}
+
+const state = () => ({q:$("q").value.trim().toLowerCase(), p:+$("prio").value, a:$("area").value, cm:$("cm").checked});
+const match = (d,s) => on.has(d.c) && d.p <= s.p && (s.a==="all" || d.a===s.a) && (!s.cm || d.cm) &&
+  (!s.q || [d.n,d.ad,d.pe,d.d,d.r,...d.mails].join(" ").toLowerCase().includes(s.q));
+
+function card(d){
+  const [cn,cc] = CATS[d.c];
+  const mails = d.mails.map(m => `<a href="mailto:${esc(m)}">${esc(m)}</a>`).join(", ");
+  return `<article class="card" id="c${d.id}">
+   <h3 data-go="${d.id}">${esc(d.n)}</h3>
+   <div class="tags"><span class="tag" style="border-color:${cc}">${cn}</span>
+    <span class="tag ${d.p===1?"p1":""}">${PR[d.p]}</span>
+    <span class="tag">${d.a==="q"?"Nel quartiere":"In città"}</span>
+    ${d.cm?'<span class="tag cm">Segnalato dal Comune</span>':""}
+    ${d.ll?(d.ap?'<span class="tag">Posizione approssimata</span>':""):'<span class="tag">Senza punto sulla mappa</span>'}</div>
+   <p>${esc(d.d)}</p>
+   <p class="role"><b>Nel processo:</b> ${esc(d.r)}</p>
+   ${d.no?`<p class="note">${esc(d.no)}</p>`:""}
+   <dl>
+    ${d.pe?`<dt>Persona</dt><dd>${esc(d.pe)}</dd>`:""}
+    ${d.ad?`<dt>Indirizzo</dt><dd>${esc(d.ad)}</dd>`:""}
+    <dt>Email</dt><dd class="em">${mails||"<span>non pubblicata</span>"} ${d.mails.length?`<button type="button" class="mini" data-copy="${d.id}">Copia</button>`:""}</dd>
+    ${d.phone?`<dt>Telefono</dt><dd>${esc(d.phone)}</dd>`:""}
+    ${d.hidden?`<dt>Privati</dt><dd>contatti personali condivisi privatamente</dd>`:""}
+    ${d.w?`<dt>Web</dt><dd><a href="${esc(d.w)}" target="_blank" rel="noopener">${esc(d.w.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</a></dd>`:""}
+    <dt>Fonte</dt><dd>${esc(d.src)}</dd>
+   </dl></article>`;
+}
+
+function popup(d){
+  return `<b>${esc(d.n)}</b><br>${esc(CATS[d.c][0])} · ${esc(PR[d.p])}${d.ad?`<br>${esc(d.ad)}`:""}${d.mails.length?`<br>${d.mails.map(esc).join("<br>")}`:""}<br><a href="#c${d.id}" data-go2="${d.id}">Apri la scheda</a>`;
+}
+
+let shown = [];
+function render(){
+  const s = state();
+  shown = DATA.filter(d => match(d,s)).sort((x,y) => x.p-y.p || x.id-y.id);
+  $("list").innerHTML = shown.map(card).join("") || "<p>Nessun risultato con questi filtri.</p>";
+  const mapped = shown.filter(d=>d.ll).length;
+  const em = new Set(shown.flatMap(d=>d.mails)).size;
+  $("stats").innerHTML = [[shown.length,"attori e luoghi"],[shown.filter(d=>d.p===1).length,"primo contatto"],[mapped,"sulla mappa"],[em,"email"]]
+    .map(([n,t])=>`<span><b>${n}</b>${t}</span>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", on.has(b.dataset.c)));
+  if (!layer) return;
+  layer.clearLayers(); markers = {};
+  shown.filter(d=>d.ll).forEach(d => {
+    const m = L.circleMarker(d.ll, {radius:[0,11,8,6][d.p], color: d.ap?"#111":"#fff", weight: d.ap?1.5:2, dashArray: d.ap?"3 3":null, fillColor: CATS[d.c][1], fillOpacity: .92})
+      .bindPopup(popup(d)).bindTooltip(d.n, {direction:"top"}).on("click", () => hl(d.id,false));
+    m.addTo(layer); markers[d.id] = m;
+  });
+}
+
+function hl(id, fly){
+  document.querySelectorAll(".card.on").forEach(c=>c.classList.remove("on"));
+  const c = $("c"+id); if (c) { c.classList.add("on"); if (!fly) c.scrollIntoView({block:"nearest",behavior:"smooth"}); }
+  const m = markers[id];
+  if (fly && m && map) { map.flyTo(m.getLatLng(), 16, {duration:.6}); m.openPopup(); if (innerWidth<=900) $("mapbox").scrollIntoView({behavior:"smooth"}); }
+}
+
+async function copy(text, label){
+  try { await navigator.clipboard.writeText(text); $("msg").textContent = label; }
+  catch(e){ $("msg").textContent = "Copia non riuscita: seleziona il testo a mano."; }
+  setTimeout(()=>$("msg").textContent="", 4000);
+}
+
+$("cats").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const k = b.dataset.c;
+  if (on.size === Object.keys(CATS).length) { on.clear(); on.add(k); }
+  else if (on.has(k)) { on.delete(k); if (!on.size) Object.keys(CATS).forEach(x=>on.add(x)); }
+  else on.add(k);
+  render();
+});
+["q","prio","area","cm"].forEach(id => $(id).addEventListener("input", render));
+$("list").addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) hl(+g.dataset.go, true);
+  const cp = e.target.closest("[data-copy]"); if (cp) copy(DATA[+cp.dataset.copy].mails.join(", "), "Email copiate");
+});
+$("map").addEventListener("click", e => {
+  const g = e.target.closest("[data-go2]"); if (g) { e.preventDefault(); hl(+g.dataset.go2, false); }
+});
+$("copyAll").addEventListener("click", () => {
+  const list = [...new Set(shown.flatMap(d=>d.mails))];
+  copy(list.join(", "), `${list.length} email copiate (filtri attuali)`);
+});
+addEventListener("claude:export", e => e.detail.setRows("#list", shown.map(d => ({
+  Nome:d.n, Categoria:CATS[d.c][0], Priorità:PR[d.p], Area:d.a==="q"?"Quartiere":"Città", Persona:d.pe, Indirizzo:d.ad,
+  Email:d.mails.join(", "), Telefono:d.phone, Web:d.w, Descrizione:d.d, "Nel processo":d.r, Note:d.no, Fonte:d.src
+}))));
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
