@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-17T23:01:58.158Z",
+  "updated": "2026-12-19T23:09:15.541Z",
   "calls": [
     {
       "id": 4,
@@ -529,23 +529,6 @@
       "proposedOn": "2026-11-23"
     },
     {
-      "id": 1796033945058,
-      "title": "Emmanuel College Artist Residency 2027 — Social Practice (Boston)",
-      "org": "Emmanuel College Art Department",
-      "deadline": "2026-12-18",
-      "status": "curious",
-      "url": "https://www.ecartistresidency.com/apply",
-      "notes": "Proposta scraper 2026-11-30\nresidency · Æ / Passèggi Sonori\nMoney: Nessuna application fee indicata. Stipendio 1.500 USD, fino a 1.000 USD extra per viaggio e visto per internazionali, alloggio in dormitorio; materiali, vitto e trasporti locali a carico dell'artista; obbligo di donare un'opera al college.\nEligibility: Artisti individuali affermati o emergenti, internazionali ammessi con visto e inglese conversazionale. Esclusi gli iscritti a un programma accademico: VERIFY con il master IUAV in corso.\nSforzo medio — PDF unico con CV, statement, 20 immagini e proposta, via email; scadenza 18/12/2026 ore 23:59 EST. La categoria Social Practice è dato solo da aggregatore (On the Move): la pagina dell'organizzatore non la descrive. Ritorno economico basso per sei settimane negli USA.",
-      "fit": "Medium — Una delle quattro residenze estive è dedicata alla social practice: sei settimane a Boston con mostra finale; il lavoro partecipativo e d'ascolto risponde alla categoria, ma il formato è da campus e senza rete esterna in estate.",
-      "lockedUntil": null,
-      "lockNote": "",
-      "dateApprox": false,
-      "recurs": null,
-      "history": [],
-      "cid": "oc-a69166c462",
-      "proposedOn": "2026-11-30"
-    },
-    {
       "id": 1796033953001,
       "title": "IRIS. Pratiche della relazione — open call residenze 2027, Casa degli Artisti (Milano)",
       "org": "Casa degli Artisti, Milano",
@@ -599,21 +582,6 @@
       "deadline": "2026-12-22",
       "status": "curious",
       "url": "https://www.teatroecritica.net/2026/11/residenza-poietica-vi-a-torino-open-call-per-collettivi-under-35-tra-poesia-e-linguaggi-performativi/",
-      "notes": "",
-      "fit": "",
-      "lockedUntil": null,
-      "lockNote": "",
-      "dateApprox": false,
-      "recurs": null,
-      "history": []
-    },
-    {
-      "id": 1797350850857,
-      "title": "Risonanze Lab, formazione gratuita in mediazione culturale e progettazione partecipativa con esperienza pagata 1.000 euro - teatroecritica",
-      "org": "",
-      "deadline": "2026-12-15",
-      "status": "curious",
-      "url": "https://www.teatroecritica.net/2026/12/risonanze-lab-formazione-gratuita-in-mediazione-culturale-e-progettazione-partecipativa-con-esperienza-pagata-1-000-euro/",
       "notes": "",
       "fit": "",
       "lockedUntil": null,
@@ -803,6 +771,13 @@
       "title": "Vene.Re — Centro di Residenza del Veneto, tre residenze di ricerca 2027",
       "url": "https://www.centroresidenzaveneto.it/images/bandi/call_residenze_venere_2027.pdf",
       "date": "2026-12-15",
+      "reason": "deleted"
+    },
+    {
+      "cid": "oc-a69166c462",
+      "title": "Emmanuel College Artist Residency 2027 — Social Practice (Boston)",
+      "url": "https://www.ecartistresidency.com/apply",
+      "date": "2026-12-18",
       "reason": "deleted"
     }
   ]
