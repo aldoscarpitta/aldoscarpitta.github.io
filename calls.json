@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-22T17:50:47.951Z",
+  "updated": "2026-12-25T23:41:34.989Z",
   "calls": [
     {
       "id": 4,
@@ -550,21 +550,6 @@
       "deadline": "2027-01-09",
       "status": "curious",
       "url": "https://ligeti-zentrum.de/residency-2027/",
-      "notes": "",
-      "fit": "",
-      "lockedUntil": null,
-      "lockNote": "",
-      "dateApprox": false,
-      "recurs": null,
-      "history": []
-    },
-    {
-      "id": 1797352049333,
-      "title": "Sonar: Ad detail",
-      "org": "",
-      "deadline": "2026-12-23",
-      "status": "curious",
-      "url": "https://ilsonar.it/dettagliannuncio.php?id=733",
       "notes": "",
       "fit": "",
       "lockedUntil": null,
