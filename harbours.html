@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harbours - aldoweb</title>
-    <meta name="description" content="Aldo Scarpitta - Sound artist, improviser, and curator creating site-specific experiences for collective listening">
+    <title>Harbours, soundwalks in the ports of Genoa, Venice and Helsinki | Aldo Scarpitta</title>
+    <meta name="description" content="Harbours, an ongoing series of soundwalks by Aldo Scarpitta recorded in port cities: Genoa, Venice, Helsinki. Genoa Walk was selected by New Sound Fields 2024.">
     <meta name="keywords" content="Aldo Scarpitta, sound art, improviser, curator, collective listening, site-specific art">
     <meta name="author" content="Aldo Scarpitta">
     <meta name="tdm-reservation" content="1">
     <meta name="robots" content="noai">
-    <meta property="og:title" content="Aldo Scarpitta - Sound Artist">
-    <meta property="og:description" content="Sound artist working at the intersection of space, sound and body">
+    <meta property="og:title" content="Harbours, soundwalks in the ports of Genoa, Venice and Helsinki | Aldo Scarpitta">
+    <meta property="og:description" content="Harbours, an ongoing series of soundwalks by Aldo Scarpitta recorded in port cities: Genoa, Venice, Helsinki. Genoa Walk was selected by New Sound Fields 2024.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://aldoweb.xyz">
+    <meta property="og:url" content="https://aldoweb.xyz/harbours.html">
+    <meta property="og:image" content="https://aldoweb.xyz/aldo-scarpitta.jpg">
+    <link rel="canonical" href="https://aldoweb.xyz/harbours.html">
     <link rel="icon" type="image/png" href="favicon.png">
     <style>
         body {
@@ -26,6 +28,7 @@
         .line {
             display: block;
             white-space: pre-wrap;
+            overflow-wrap: anywhere;
         }
         .tag {
             color: #A00000;
@@ -36,6 +39,7 @@
         a {
             color: #fff;
             text-decoration: underline;
+            display: inline-block;
         }
         a:hover {
             background: #fff;
@@ -52,13 +56,12 @@
             margin-bottom: 30px;
         }
         h1 {
-            position: absolute;
-            left: -9999px;
-        }
-        footer {
-            margin-top: 120px;
-            text-align: right;
-            color: #999;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin: 20px 0;
+            display: table;
+            font-size: 14px;
+            font-weight: normal;
         }
     </style>
 </head>
@@ -68,13 +71,14 @@
 <span class="line"><span class="tag">&lt;a href="index.html"&gt;</span><span class="content"><a href="index.html">← back</a></span><span class="tag">&lt;/a&gt;</span></span>
 </div>
 
-<h1>Harbours - Soundwalk Project by Aldo Scarpitta</h1>
 
-<div style="border: 1px solid #444; padding: 5px 10px; margin: 20px 0; display: inline-block;">
-<span class="content">Harbours</span>
-</div>
+<h1>Harbours</h1>
 
 <span class="line"><span class="tag">&lt;p&gt;</span><span class="content">2022 - ongoing</span><span class="tag">&lt;/p&gt;</span></span>
+
+<span class="line"><span class="tag">&lt;br&gt;</span></span>
+
+<span class="line"><span class="tag">&lt;p&gt;</span><span class="content">A series of soundwalks by <a href="about.html">Aldo Scarpitta</a>, recorded in port cities: Genoa, Venice, Helsinki.</span><span class="tag">&lt;/p&gt;</span></span>
 
 <span class="line"><span class="tag">&lt;br&gt;</span></span>
 
@@ -85,19 +89,8 @@
 <span class="line"><span class="tag">&lt;p&gt;</span><span class="content">"Genoa Walk" selected by New Sound Fields 2024</span><span class="tag">&lt;/p&gt;</span></span>
 
 <div style="text-align: right; margin-top: 30px;">
-<span class="line"><span class="tag">&lt;a href="https://soundcloud.com/aldoesse/sets/harbours?si=5913972a64944686b87d01f7e42fc533&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"&gt;</span><span class="content"><a href="https://soundcloud.com/aldoesse/sets/harbours?si=5913972a64944686b87d01f7e42fc533&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing">harbours</a></span><span class="tag">&lt;/a&gt;</span></span>
+<span class="line"><span class="tag">&lt;a href="https://soundcloud.com/aldoesse/sets/harbours"&gt;</span><span class="content"><a href="https://soundcloud.com/aldoesse/sets/harbours">harbours</a></span><span class="tag">&lt;/a&gt;</span></span>
 </div>
 
-<script>
-function changeColor(color) {
-    document.querySelectorAll('.tag').forEach(el => el.style.color = color);
-    localStorage.setItem('tagColor', color);
-}
-window.onload = function() {
-    const savedColor = localStorage.getItem('tagColor');
-    if (savedColor) changeColor(savedColor);
-}
-</script>    
-    
 </body>
 </html>

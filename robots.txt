@@ -2,6 +2,7 @@
 # Reservation of rights under Art. 4(3) Directive (EU) 2019/790
 # and D.Lgs. 177/2021 (Italy). Text and data mining, including the
 # training of AI models, is expressly reserved and not permitted.
+# Only exception: Google-Extended (Gemini), on the pages allowed below.
 # Contact: aldo.scarpitta@gmail.com
 
 # --- AI training crawlers: blocked ---
@@ -12,9 +13,6 @@ User-agent: ClaudeBot
 Disallow: /
 
 User-agent: anthropic-ai
-Disallow: /
-
-User-agent: Google-Extended
 Disallow: /
 
 User-agent: Applebot-Extended
@@ -59,6 +57,22 @@ Disallow: /
 User-agent: Scrapy
 Disallow: /
 
+# --- Gemini: answers and training, presentation pages only ---
+# New project page? Add an Allow line for it here.
+User-agent: Google-Extended
+Disallow: /
+Allow: /$
+Allow: /index.html
+Allow: /about.html
+Allow: /about-it.html
+Allow: /ajamola.html
+Allow: /ae.html
+Allow: /golden-record.html
+Allow: /die-tatsachen.html
+Allow: /harbours.html
+Allow: /toccami.html
+Allow: /malaterra.html
+
 # --- AI search / citation crawlers: allowed (keeps you findable) ---
 User-agent: OAI-SearchBot
 Allow: /
@@ -88,3 +102,5 @@ Allow: /
 # --- Everything else ---
 User-agent: *
 Allow: /
+
+Sitemap: https://aldoweb.xyz/sitemap.xml
