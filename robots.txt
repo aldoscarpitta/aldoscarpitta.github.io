@@ -65,6 +65,7 @@ Allow: /$
 Allow: /index.html
 Allow: /about.html
 Allow: /about-it.html
+Allow: /973.html
 Allow: /ajamola.html
 Allow: /ae.html
 Allow: /golden-record.html
