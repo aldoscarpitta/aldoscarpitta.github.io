@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-25T23:41:34.989Z",
+  "updated": "2026-12-30T14:49:03.741Z",
   "calls": [
     {
       "id": 4,
@@ -638,6 +638,23 @@
       "history": [],
       "cid": "oc-21ef210095",
       "proposedOn": "2026-12-15"
+    },
+    {
+      "id": 1798642143739,
+      "title": "III Taller de Arte Sonoro «Rebecca Collins» — Sound Art Call",
+      "org": "CSIC (CCHS / IFT), Madrid; sessione «Relatos del Ruido» alla Cineteca Matadero",
+      "deadline": "2027-01-15",
+      "status": "curious",
+      "url": "https://projects.ift.uam-csic.es/jas_rebeccacollins/en/sound-art-call/",
+      "notes": "Proposta scraper 2026-12-21\nfestival · Live / field recording\nMoney: Nessuna quota. Gli artisti selezionati non sono pagati e non è indicato alcun rimborso viaggio.\nEligibility: Aperta ad artisti sonori, compositori e ricercatori, senza limiti indicati. Fino a tre opere per autore.\nSforzo basso — un PDF (descrizione, specifiche, bio) e link WAV/AIFF via email entro il 15 gennaio 2027, 23:59 ora di Madrid. Ritorno basso (visibilità, nessun compenso): da fare solo con un pezzo già pronto.",
+      "fit": "Medium — Call per opere stereo fisse fino a 7 minuti, ammesse anche opere già presentate: si può inviare materiale esistente (field recording, piano a contatto + modulare in versione fissata). Possibile ascolto alla Cineteca Matadero il 18 febbraio, utile come primo contatto con Matadero.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-4ae0d04452",
+      "proposedOn": "2026-12-30"
     }
   ],
   "dismissed": [
