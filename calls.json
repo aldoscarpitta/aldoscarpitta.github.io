@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:45.111Z",
+  "updated": "2026-12-30T14:49:47.727Z",
   "calls": [
     {
       "id": 4,
@@ -824,6 +824,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-7f2e9948f5",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642187725,
+      "title": "Providenza — Main Residency Programme 2027 (Pieve, Corsica)",
+      "org": "Providenza",
+      "deadline": "2027-02-05",
+      "status": "curious",
+      "url": "https://providenza.cc/events/open-call-main-residency-2027",
+      "notes": "Proposta scraper 2026-12-28\nresidency · Live / Site-specific listening works\nMoney: 500 EUR/settimana per 3 settimane (1.500 EUR), viaggio fino a 400 EUR, alloggio privato con cucina condivisa; nessun budget di produzione.\nEligibility: Nessun criterio esplicito; candidatura in francese o inglese, inglese buono in loco; nessuna quota di candidatura né di partecipazione.\nSforzo medio — Form online (account Google), progetto+portfolio max 10 MB e CV max 1 MB; sessioni giugno o autunno 2027, esiti inizio marzo.",
+      "fit": "Medium — Residenza di ricerca su vivente, società umane e tecnologia, musica esplicitamente ammessa, in contesto mediterraneo rurale: adatta a field recording e ricerca sonora ambientale.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-4c11321e88",
       "proposedOn": "2026-12-30"
     }
   ],
