@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:42.478Z",
+  "updated": "2026-12-30T14:49:45.111Z",
   "calls": [
     {
       "id": 4,
@@ -807,6 +807,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-3c88778364",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642185108,
+      "title": "Fondazione CR Firenze — Attività artistiche e culturali 2027, sezione Kids & Teens (via partner)",
+      "org": "Fondazione CR Firenze",
+      "deadline": "2027-02-02",
+      "status": "curious",
+      "url": "https://fondazionecrfirenze.it/bandi/attivita-artistiche-culturali/",
+      "notes": "Proposta scraper 2026-12-28\ngrant · Playground\nMoney: Richieste oltre 5.000 €, copertura massima 70% del costo totale (30% di cofinanziamento proprio o ottenuto); costi di struttura max 20%; piano di informazione obbligatorio da 15.000 €.\nEligibility: Solo enti non profit con sede legale/operativa da almeno 5 anni a Firenze città metropolitana, Arezzo o Grosseto e scopo statutario culturale: VERIFY che TAB ETS soddisfi sede/anzianità ed esperienza documentata con under 18 (con report quantitativo). Una sola domanda per ente su tutti i bandi 2027 della Fondazione.\nSforzo alto — serve accordo con TAB ETS (che spende la sua unica domanda 2027), budget con cofinanziamento 30%, CV dell'ente e, per laboratori a scuola, lettera d'intenti con almeno una scuola. Spese ammissibili dal 1/1/2027, esiti entro aprile 2027.",
+      "fit": "Medium — La sezione Kids & Teens finanzia laboratori e percorsi educativi artistici per bambini e ragazzi (benessere, espressione emotiva): risponde a Playground se presentato da TAB ETS come capofila a Firenze.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-7f2e9948f5",
       "proposedOn": "2026-12-30"
     }
   ],
