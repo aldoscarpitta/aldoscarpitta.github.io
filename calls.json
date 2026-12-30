@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:39.891Z",
+  "updated": "2026-12-30T14:49:42.478Z",
   "calls": [
     {
       "id": 4,
@@ -790,6 +790,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-97254fb386",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642182475,
+      "title": "Invisible Cartographies — residenza 2027 su neurodivergenza ed esperienza sensoriale dello spazio (Belgrado)",
+      "org": "Invisible Cartographies (progetto UE) con la scuola Veljko Ramadanović, Zemun",
+      "deadline": "2027-02-01",
+      "status": "curious",
+      "url": "https://www.invisiblecartographies.eu/apply/belgrade-2027",
+      "notes": "Proposta scraper 2026-12-21\nresidency · Playground / site-specific listening works\nMoney: Nessuna quota. Compenso artista 1.200 € per sei settimane, alloggio privato gratuito, viaggio rimborsato fino a 500 €, produzione fino a 300 €.\nEligibility: Nessun limite di età, nazionalità o residenza indicato. Preferenza dichiarata per artisti che si identificano come neurodivergenti (autodichiarazione, nessun documento). Richiesto certificato penale per lavoro con minori.\nSforzo medio — lettera d'interesse (500 parole) + proposta (750 parole) + portfolio. Scadenza 23:59 CET. Presenza obbligatoria a Belgrado per l'intero periodo 15 marzo–23 aprile 2027: verificare compatibilità con IUAV e chiusura WILD:CARE. Compenso basso rispetto alle sei settimane; la preferenza per artisti neurodivergenti è un rischio di selezione da valutare.",
+      "fit": "High — Tema centrato sull'esperienza sensoriale dello spazio e sull'accessibilità, con attività condivise con studenti e staff di una scuola: aderisce direttamente alla pratica di ascolto partecipativo (Deep Listening, Playground, WILD:CARE). Mezzo libero, candidatura accettata anche in audio.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-3c88778364",
       "proposedOn": "2026-12-30"
     }
   ],
