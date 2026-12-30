@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:24.307Z",
+  "updated": "2026-12-30T14:49:28.828Z",
   "calls": [
     {
       "id": 4,
@@ -705,6 +705,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-2b9ed7f5f5",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642168826,
+      "title": "Sound Maps Residency 2027 (Port Navas, Cornovaglia) — posti finanziati",
+      "org": "Dyski Access CIC",
+      "deadline": "2027-01-24",
+      "status": "curious",
+      "url": "https://dyski.co/Sound-Maps-Residency",
+      "notes": "Proposta scraper 2026-12-28\ntraining · practice development / Live\nMoney: Il posto finanziato copre tutta la residenza, con vitto e alloggio (il prezzo pieno va da £1.260 a £1.590). Il viaggio non è coperto. Non ci sono quote di candidatura.\nEligibility: Aperto a utenti di modulare esperti e principianti. Per i posti finanziati non sono indicati criteri specifici (VERIFY se sono riservati a chi ha difficoltà economiche o a gruppi sottorappresentati).\nSforzo basso — Basta una dichiarazione di massimo 300 parole, più l'iscrizione alla mailing list o al profilo Instagram di Dyski. Candidarsi solo per il posto finanziato: il percorso a pagamento sarebbe una formazione a pagamento. Il viaggio Italia–Cornovaglia è a carico suo. Date: 17–22 aprile 2027.",
+      "fit": "Medium — Cinque giorni con Tom Whitwell (Music Thing Modular) su partiture grafiche, improvvisazione e synth modulari, con una partitura personale nata dal paesaggio e un album collettivo: è vicino al suo lavoro con Eurorack e field recording.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-149757e1ef",
       "proposedOn": "2026-12-30"
     }
   ],
