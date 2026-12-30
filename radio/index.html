@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Aldo Scarpitta, radio (test)</title>
+<meta name="claude:search" content="A prototype artist website that works like a software radio receiver. Drag along an FM band drawn as a live spectrum and waterfall; each project is a station that comes out of the noise, and several can be kept on at once. Dark screen, blue to red heat colours, large frequency digits. Also called an SDR or radio dial portfolio.">
+<!-- test page: remove the "noindex" line when it becomes the real home page -->
+<meta name="robots" content="noindex, noai"><meta name="tdm-reservation" content="1">
+<link rel="icon" href="../favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#000;--ink:#f2f2f2;--dim:#a3a3a3;--line:#333;--red:#e0282e;--mono:'Courier New',Courier,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 var(--mono);overflow-wrap:anywhere}
+a{color:inherit}a:hover{background:#fff;color:#000}
+button{font:inherit;color:inherit;background:none;border:0;padding:0 10px;min-height:44px;cursor:pointer}
+button:hover{background:#fff;color:#000}
+:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.js body{overflow:hidden;overscroll-behavior:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+#rx{height:100vh;height:100dvh;display:grid;grid-template:52px 24% 30px minmax(60px,1fr) auto/minmax(0,1fr)}
+#top{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+#top button{width:48px;font-size:20px;padding:0}#top #freq{width:auto;height:51px}#top #freq:hover{background:none;color:inherit}
+#freq{flex:1;text-align:center;font-size:30px;font-weight:700;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+#freq i{font-style:normal;color:#6b6b6b}
+#fft,#fall{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#fft canvas,#fall canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#names a{position:absolute;left:0;top:0;padding:9px 6px;font-size:14px;line-height:16px;white-space:nowrap;text-decoration:none;-webkit-user-drag:none}
+#names a span{background:#000c;padding:1px 3px}
+#names a.track{font-size:13px;font-style:italic}
+#names a.on span{background:var(--red);color:#fff}
+#plan{background:#0e2f7a;margin:0;font:400 14px/30px var(--mono);text-align:center;white-space:nowrap;overflow:hidden}
+.v{position:absolute;top:0;bottom:0;pointer-events:none}
+#menu{display:none}
+</style>
+<div id="rx">
+<header id="top"><button id="mb" aria-expanded="false" aria-controls="menu" aria-label="All stations">&#9776;</button><button id="pw" aria-label="Sound on">&#9654;&#xFE0E;</button><button id="freq" aria-label="Swap station name and frequency"></button><button id="nx" aria-label="Next station" style="width:44px">&rsaquo;</button></header>
+<div id="fft" tabindex="0" role="slider" aria-label="Tuning" aria-valuemin="87.5" aria-valuemax="108" aria-valuenow="96.5"><canvas></canvas><nav id="names" aria-label="Stations in view"></nav></div>
+<h1 id="plan">Aldo Scarpitta, sound artist</h1>
+<div id="fall"><canvas></canvas></div>
+<style>
+#panel{border-top:1px solid var(--line);height:178px;display:flex;flex-direction:column;background:#000}
+#bar{display:flex;align-items:center;gap:2px;padding:0 6px;min-height:46px;overflow-x:auto;flex:none}
+#bar:empty{display:none}
+#bar button{white-space:nowrap;text-decoration:underline;text-underline-offset:3px;flex:none}
+#bar button.h{background:var(--red);color:#fff;text-decoration:none;min-height:30px;margin:7px 3px;padding:0 9px}
+#text{flex:1;overflow:hidden;padding:12px 16px 4px;white-space:pre-wrap;line-height:1.45}
+#text b{display:block;font-size:22px;line-height:1.2;margin-bottom:4px}
+#seek{display:flex;align-items:center;gap:8px;padding:0 14px 0 6px;border-top:1px solid var(--line);flex:none}#seek[hidden]{display:none}#seek input{flex:1;accent-color:var(--red);min-height:40px}#at{font-size:14px;white-space:nowrap}
+html:not(.js) #seek{display:none}
+main{display:none;flex:1;overflow-y:auto;padding:4px 16px 48px;overscroll-behavior:contain}
+.open #text{display:none}.open main{display:block}
+.open #rx{grid-template-rows:52px 15% 30px minmax(40px,12%) minmax(0,1fr)}.open #panel{height:auto}
+main article{display:none;max-width:66ch}main article.now{display:block}
+main h2{font-size:26px;line-height:1.15;margin:10px 0 2px}main h3{font-size:18px;margin:26px 0 2px}main p{margin:0 0 14px}.y{color:var(--dim)}
+main img{display:block;width:100%;height:auto;margin:22px 0;background:#111}
+main iframe{width:100%;height:640px;border:0;background:#fff;display:block;margin:12px 0}
+html:not(.js) #rx{display:block;height:auto}html:not(.js) :is(#top,#fft,#fall,#text,#bar){display:none}html:not(.js) :is(main,main article){display:block}html:not(.js) #panel{height:auto}
+</style>
+<section id="panel"><div id="text" aria-live="off"></div>
+<main>
+<!-- ONE STATION = ONE ARTICLE, in the order of the band. To add one, copy a block and change:
+     id           its address: aldoweb.xyz/radio/#id
+     data-mhz     where it sits, 87.5 to 108. Near its relatives: 0.4 inside a family, about 1 between families
+     data-next    the word it shares with the next station: it surfaces in the noise between the two
+     data-last    when it was last active, year-month: it fades from there
+     data-sound   the mp3. Without it the station is silent
+     data-kind    project (if left out), track, video, game, concept
+     data-of      the id of the project it belongs to
+     data-wip     unfinished, or waiting on others: signal, sound and name are all fainter
+     data-forming a work in progress, faint and unsteady. data-forming="now": the residency under way, heard from further away -->
+<article id="shan" data-mhz="88.2" data-last="2025-01" data-kind="track" data-track data-sound="snd/shan.mp3" data-next="matter">
+<h2>山</h2><p class="y">track</p>
+<p>Mountain. Fourteen minutes.</p></article>
+<article id="glass" data-mhz="88.8" data-last="2025-01" data-kind="track" data-track data-sound="../Glass_resampled.mp3" data-next="slow">
+<h2>Glass_resampled</h2><p class="y">track</p>
+<p>Twelve and a half minutes.</p></article>
+<article id="dysographies" data-mhz="89.8" data-last="2026-04" data-draw="light" data-light="light.png" data-next="moving image">
+<h2>Dysographies</h2><p class="y">photographs</p>
+<p>A sunset written by the hand that holds the camera. The shutter stays open, the body moves, sea and sky pass into colour.</p>
+<p><i>dysography</i>, from Modern Greek <i>dýsi</i>, sunset, west, and <i>-graphía</i>, writing.</p><img loading="lazy" src="../Dysographies_1.jpg" alt="Dysographies, photograph 1: a sunset turned into fields of colour"><img loading="lazy" src="../Dysographies_2.jpg" alt="Dysographies, photograph 2: a sunset turned into fields of colour"><img loading="lazy" src="../Dysographies_3.jpg" alt="Dysographies, photograph 3: a sunset turned into fields of colour"><img loading="lazy" src="../Dysographies_4.jpg" alt="Dysographies, photograph 4: a sunset turned into fields of colour"><img loading="lazy" src="../Dysographies_5.jpg" alt="Dysographies, photograph 5: a sunset turned into fields of colour"><img loading="lazy" src="../Dysographies_6.jpg" alt="Dysographies, photograph 6: a sunset turned into fields of colour"><img loading="lazy" src="../Dysographies_7.jpg" alt="Dysographies, photograph 7: a sunset turned into fields of colour"><img loading="lazy" src="../Dysographies_8.jpg" alt="Dysographies, photograph 8: a sunset turned into fields of colour"><img loading="lazy" src="../Dysographies_9.jpg" alt="Dysographies, photograph 9: a sunset turned into fields of colour"></article>
+<article id="push" data-mhz="90.4" data-last="2016-12" data-kind="video" data-track data-sound="snd/push.mp3" data-next="moving image">
+<h2>Push</h2><p class="y">video, 2016</p>
+<p>A man in an empty bar looks down. Near silence. Now and then, a phone pings.</p>
+<p><a href="https://vimeo.com/245680322">video</a></p></article>
+<article id="walk-talk" data-mhz="90.8" data-last="2023-11" data-kind="video" data-track data-sound="snd/walk-talk.mp3" data-next="walking">
+<h2>WALK/TALK</h2><p class="y">video, 2023</p>
+<p>A woman walks in a wood and speaks into a walkie-talkie.</p>
+<p>Aldo Scarpitta / Paolo Bruini<br>Lisa Lendaro / Ludovico D'Agostino</p>
+<p><a href="https://vimeo.com/880167817">video</a></p></article>
+<!-- bttr reel is silent on purpose: its music is not cleared. When the video is public, add its link before </article>:  <p><a href="https://vimeo.com/...">video</a></p>  -->
+<article id="bttr-reel" data-mhz="91.2" data-last="2019-08" data-kind="video" data-track data-wip data-next="shore">
+<h2>bttr reel</h2><p class="y">video, 2019</p>
+<p>Raw clips from Back To The Roots, a working title.</p>
+<p>Smoke over the fields, wind turbines, a white dome, a red flare above the water.</p></article>
+<article id="harbours" data-mhz="92.0" data-last="2024-10" data-sound="snd/harbours.mp3" data-next="sea">
+<h2>Harbours</h2><p class="y">2022, ongoing</p>
+<p>Soundwalks recorded in port cities: Genoa, Venice, Helsinki.</p>
+<p>A soundwalk transforms listening into a viscous encounter, where sound's honey-like materiality grasps us as we grasp it, creating a reciprocal embrace. Each step moves through sonic volumes that hold walkers and environments together.</p>
+<p>"Genoa Walk" selected by New Sound Fields 2024.</p>
+<p><a href="#harbours" data-at="0">Genoa Walk</a>, 24 July 2022, 44°24'36.64"N 8°55'22.44"E<br><a href="#harbours" data-at="238">Venice Walk</a>, 19 November 2022, 45°25'45.68"N 12°21'21.21"E<br><a href="#harbours" data-at="754">Helsinki Walk</a>, 3 October 2024, 60°10'05.16"N 24°57'26.14"E</p><p><a href="https://soundcloud.com/aldoesse/sets/harbours">the set on SoundCloud</a></p></article>
+<article id="ajamola" data-mhz="92.5" data-last="2026-12" data-sound="snd/ajamola.mp3" data-next="archive">
+<h2>Ajamola</h2><p class="y">2026</p>
+<p>Live electroacoustic work built from a single archival recording of a tuna fishers' work song.</p>
+<p>Ajamola is the song that opened the cialome, the work songs of the tuna fishers of Favignana, Sicily. The cialoma organised breath, effort and time while the nets were hauled. The last mattanza at Favignana was in 2007.</p>
+<p>Sampling and granular synthesis lengthen the voice, break it, let it surface and dissolve. Whistling, modular synthesizer, a voice carried to the point where it stops being language. The edge of a song that cannot return.</p>
+<p>Archival recording: Elsa Guggino and Gaetano Pagano (Folkstudio di Palermo / Fondazione Ignazio Buttitta).</p>
+<p><a href="https://soundcloud.com/aldoesse/ajamola">concert version, 32'</a><br><a href="https://vimeo.com/1256901744">trailer</a></p></article>
+<article id="die-tatsachen" data-mhz="93.0" data-last="2022-09" data-short="Die Tatsachen" data-sound="snd/die-tatsachen.mp3" data-next="place">
+<h2>Die Tatsachen liegen auf dem Tisch</h2><p class="y">2022</p>
+<p>Performative sound installation at Zentralwerk, a former arms factory in Dresden.</p>
+<p>Aldo Scarpitta, Barbara Lubich and Daniela Lehmann, with the support of the Italian Ministry of Culture, within the European project Cantieri in Movimento, Industrial Heritage Soundscapes, led by Zō Centro Culture Contemporanee, Catania.</p>
+<p>The installation addresses the relationship between community and memory starting from a position of attentive listening. We are inspired by old and new sound recordings, historical photographs and the site itself. An experience which explores memory as body, sound and matter and experiments methods to access the past beyond the historical information.</p>
+<p><a href="https://vimeo.com/885337579">video</a></p></article>
+<article id="grilli-mirror" data-mhz="93.7" data-last="2025-09" data-kind="track" data-track data-of="ae" data-sound="snd/grilli-mirror.mp3" data-next="neighbourhood">
+<h2>Grilli Mirror</h2><p class="y">2025</p>
+<p>Night crickets, answered by themselves.</p>
+<p>From <a href="#ae">Æ</a>, Passæggi Sonori, Gallaratese, Milan.</p></article>
+<article id="i-suoni" data-mhz="94.1" data-last="2025-09" data-kind="track" data-track data-of="ae" data-short="I suoni" data-sound="snd/i-suoni.mp3" data-next="neighbourhood">
+<h2>I suoni della tua strada</h2><p class="y">2025</p>
+<p>The sounds of your street. What if this were the way home?</p>
+<p>From <a href="#ae">Æ</a>, Passæggi Sonori, Gallaratese, Milan.</p></article>
+<article id="sondae" data-mhz="94.5" data-last="2025-09" data-kind="track" data-track data-of="ae" data-sound="snd/sondae.mp3" data-next="neighbourhood">
+<h2>Sondæ</h2><p class="y">September 2025, stereo version</p>
+<p>Immersive installation guided by the sounds of the Gallaratese district.</p>
+<p>Piccolo Teatro Strehler, Scatola Magica, Milan, 13 and 14 September 2025.</p>
+<p>From <a href="#ae">Æ</a>, with Marco De Francesca.</p>
+<p><a href="https://on.soundcloud.com/r2bPp9PwKFSB0wUhPF">on SoundCloud</a></p></article>
+<article id="ae" data-mhz="94.9" data-last="2026-12" data-sound="snd/ae.mp3" data-next="neighbourhood">
+<h2>Æ</h2><p class="y">2025, ongoing. Aldo Scarpitta and Marco Berni</p>
+<p>Participatory sound research with the people who live in a place.</p>
+<p>Sound moves through us before we notice it. It arrives uninvited, travels around corners, settles in spaces between thoughts. Through collaborative listening, we investigate how neighbourhoods speak, how attention reshapes belonging, how the urban environment becomes both research tool and creative medium for collective experience.</p>
+<p>Space always speaks. Are you listening?</p>
+<h3>Passæggi Sonori</h3><p>2025, Gallaratese, Milan. With Marco De Francesca. Born from the artistic residency Indagine Milano, Festival IMMERSIONI 2025, produced by Mare Culturale Urbano in partnership with Piccolo Teatro di Milano.</p><p><a href="#sondae">Sondæ</a><br><a href="#i-suoni">I suoni della tua strada</a><br><a href="#grilli-mirror">Grilli Mirror</a><br><a href="#recital">Recital</a><br><a href="https://on.soundcloud.com/kKy0RJhTyLdCkgzOSU">more recordings</a></p>
+<h3>WILD:CARE</h3><p>2026-2027, Florence and Berlin. Deep listening, cultural probes and co-design, with young people aged 18 to 30, to come to know the city through sound.</p><p>A project by TAB Take Away Bibliographies and Comparative Research Network, co-curated by Æ, with Codesign Toscana and Centro Pecci. Funded by the European Union.</p><p><a href="https://wildcareproject.org">wildcareproject.org</a></p>
+<h3>Concertazione</h3><p>26 August 2026, Palazzo de Grazia, Gorizia. A collective exploration of thresholds through paper-cup telephones, used alone, in pairs and as a group.</p><p><a href="#concertazione">Concertazione, stereo</a><br><a href="https://vimeo.com/1228509993">video</a></p></article>
+<article id="recital" data-mhz="95.3" data-last="2025-09" data-kind="track" data-track data-of="ae" data-sound="snd/recital.mp3" data-next="wire">
+<h2>Recital</h2><p class="y">2025, video</p>
+<p>A street lamp buzzes. For five minutes it is the performer.</p>
+<p>Most of us learn to not hear it. A field recording is listened to until it becomes a concert: the lamp was always singing.</p>
+<p>From <a href="#ae">Æ</a>, Passæggi Sonori, Gallaratese, Milan.</p>
+<p><a href="https://vimeo.com/1122287062">video</a></p></article>
+<article id="concertazione" data-mhz="95.7" data-last="2026-08" data-kind="track" data-track data-of="ae" data-sound="snd/concertazione.mp3" data-next="threshold">
+<h2>Concertazione</h2><p class="y">2026, stereo version</p>
+<p>A generative soundscape built from thresholds recorded by the public.</p>
+<p>Palazzo de Grazia, Gorizia, 26 August 2026. Each sound arrives recognisable, then becomes the ground for the next.</p>
+<p>From <a href="#ae">Æ</a>, Aldo Scarpitta and Marco Berni.</p>
+<p><a href="https://vimeo.com/1228509993">video</a><br><a href="https://on.soundcloud.com/96zQrQrEN0vD8c6tdL">on SoundCloud</a></p></article>
+<article id="mon-art" data-mhz="96.2" data-last="2026-12" data-sound="snd/mon-art.mp3" data-forming="now" data-next="voices">
+<h2>MON-ART</h2><p class="y">December 2026, spring 2027</p>
+<p>Residency in San Leonardo, Parma, in the former Bormioli glassworks.</p></article>
+<article id="concessione" data-mhz="96.85" data-last="2026-10" data-kind="concept" data-of="973" data-draw="lines" data-next="wire">
+<h2>Concessione</h2><p class="y">concept, 2026</p>
+<p>Seven telephone lines run from the territory to the castle.</p>
+<p>A grey telephone in a public place, a wire, a tower. Whoever passes can speak. The castle listens and never answers. What would you send to the castle, knowing it will not reply?</p>
+<p>It stayed on paper. The voices reached the tower another way: <a href="#973">97.3</a>.</p></article>
+<article id="973" data-mhz="97.3" data-last="2026-12" data-sound="snd/973.mp3" data-draw="ground" data-next="tower">
+<h2>97.3</h2><p class="y">2026</p>
+<p>Pirate FM radio from the tower of Castello Aldobrandesco, Arcidosso.</p>
+<p>From 5 to 27 December the tower of the castle becomes an antenna. It occupies a frequency with what the territory entrusts to it: the sounds, the voices, the life of the earth, of the fire below, of ancient memory.</p>
+<p>The signal spreads from the tower towards the houses. And with those who listen, or need to be heard, it ties an invisible thread, a pact of complicity.</p>
+<p>On air: field recordings, voices, choirs, local musicians, archive tapes, sounds sent by the public. At night, the ground itself: data from the seismic station IV.ARCI (INGV) turned into sound. FM only, never streamed. What sounds here is the ground: IV.ARCI, 27 September to 1 October 2020, 441 times faster. Seismic data by INGV.</p>
+<p>Castello dei Mutamenti residency, exhibition TEFRA, curated by Valentina Minoletti.</p>
+<p><a href="https://973.live">973.live</a></p><p>Before the antenna there were two other ideas for the castle: <a href="#concessione">Concessione</a> and <a href="#axis-mundi">Axis Mundi</a>.</p></article>
+<article id="axis-mundi" data-mhz="97.75" data-last="2026-10" data-kind="concept" data-of="973" data-draw="stone" data-next="suspension">
+<h2>Axis Mundi</h2><p class="y">concept, 2026</p>
+<p>A stone of the mountain hangs inside the tower.</p>
+<p>It is whole, nobody has drilled it. A net of steel cable holds it from a beam, and below it lies a metal dish one metre wide. What passes between the ground and the top of a tower?</p>
+<p>It stayed on paper. The tower became an antenna: <a href="#973">97.3</a>.</p></article>
+<article id="martyr" data-mhz="98.6" data-last="2017-12" data-draw="leaves" data-next="suspension">
+<h2>Martyr</h2><p class="y">2017, Emily Carr University, Vancouver</p>
+<p>A young tree impaled on a metal rod, above a heap of concrete.</p>
+<p>The roots hang in the air. Through the exhibition the tree sheds its leaves, and each one marks the passage of time against the rubble below. The work makes visible what Rob Nixon calls slow violence: the damage that happens gradually, out of sight. What do we do with a grief that belongs to everyone?</p>
+<img loading="lazy" src="martyr-1.jpg" width="1050" height="1400" alt="Martyr, 2017: a thin young tree with a few red leaves stands on a metal rod in a bright corridor, its roots bare above broken concrete">
+<img loading="lazy" src="martyr-2.jpg" width="1400" height="1050" alt="Martyr, detail: the bare roots and the rod that enters the concrete, with rubble scattered on the floor">
+<p>In its later version (2025) the work is made only with what a former factory leaves behind. The tree is a birch, among the first to return to broken ground, and when the exhibition ends it is planted again.</p></article>
+<article id="handbook" data-mhz="99.2" data-wip data-last="2026-12" data-short="Handbook" data-sound="snd/handbook.mp3" data-next="body">
+<h2>Handbook of Voluntary Suspension</h2><p class="y">in progress</p>
+<p>A book, a trapeze, and a word that must never be said: falling.</p>
+<p>A clownish character looks for a comfortable way to read on a trapeze, and follows the instructions of a book that falls, loses its pages, escapes. Contact microphones on the bar make audible what passes between the body, the book and the air.</p>
+<p>A project by Pauline Guillier, compagnie AllOne, with Aldo Scarpitta and Lili Fèvre.</p></article>
+<article id="toccami" data-mhz="99.8" data-last="2022-06" data-sound="snd/toccami.mp3" data-next="dark">
+<h2>Toccami</h2><p class="y">2022</p>
+<p>Multidisciplinary show with a circular plan and an interactive device: music, puppet theatre, narration.</p>
+<p>With Eleonora Longobardi, and the support of Progetto Cantiere, Festival Incanti, La Tartana Teatro, Movin'Up. An immersive and playful experience exploring sexual pleasure in relation to self-discovery.</p>
+<p><a href="https://vimeo.com/1130055455/2dc4362bae">teaser</a><br><a href="https://vimeo.com/1130375592/915b092179">interactions</a></p></article>
+<article id="golden-record" data-mhz="100.7" data-last="2023-07" data-sound="snd/golden-record.mp3" data-next="what remains">
+<h2>Golden Record</h2><p class="y">2023</p>
+<p>Ecoacoustic performance in the dark: performers and audience share one soundscape through wireless headphones.</p>
+<p>Finalist, Biennale College Teatro 2023, Directors Under 35, La Biennale di Venezia.</p>
+<p>The project asks: what remains when all is gone? Moments survive as echoes at the edge of memory, leaving traces of existence that bridge life and death. Participants wear wireless headphones in a darkened space, moving freely among microphones that act as sonic time capsules.</p>
+<p>With Francesco Cecchi Aglietti, Serena De Siena, Lisa Lendaro, Manfredi Messana, Ivo Randaccio.</p>
+<p><a href="https://vimeo.com/843527877">excerpts</a></p></article>
+<article id="gaza-monologues" data-mhz="101.3" data-last="2024-02" data-sound="snd/gaza-monologues.mp3" data-next="together">
+<h2>Gaza Monologues</h2><p class="y">2023</p>
+<p>Sound for the readings of The Gaza Monologues.</p>
+<p>The texts were written by young people in Gaza with Ashtar Theatre. The sound stays underneath and leaves the room to the words.</p></article>
+<article id="malaterra" data-mhz="102.4" data-last="2022-08" data-sound="snd/malaterra.mp3" data-next="together">
+<h2>Malaterra</h2><p class="y">2018, ongoing</p>
+<p>Interdisciplinary participatory festival at Baglio di Fontanasalsa, Trapani, Sicily. Editions: 2018, 2019, 2022.</p>
+<p>Founded by Aldo Scarpitta, Antonio Messana, Nicola Candela and Giuseppe Nolfo. Artistic direction: Aldo Scarpitta and Antonio Messana (2018, 2019), Aldo Scarpitta (2022).</p>
+<p>For a few wild days, we tear down the walls between artist and audience, creator and consumer. This is where fire dancers share breakfast with blacksmiths, where experimental noise collides with ancient folk songs, where you might stumble from a pottery wheel straight into an underground film screening.</p>
+<p>The village remembers how to dream.</p>
+<p><a href="https://vimeo.com/885243043/639751c928">video, 2022</a></p></article>
+<article id="playground" data-mhz="103.0" data-last="2026-12" data-forming data-sound="snd/playground.mp3" data-next="play">
+<h2>Playground</h2><p class="y">in progress</p>
+<p>Very young children play, and the sound comes back changed.</p>
+<p>First study with a miked piano at Curva Minore, Cantieri Culturali alla Zisa, Palermo, October 2025. A girl of a year and a half climbed inside the instrument, stroked the strings and sang with the voice that answered her. The work starts from that song.</p>
+<p>The next form fits in a hand: metal spheres, microphones that listen to the room, small loudspeakers that give it back.</p></article>
+<article id="tangram" data-mhz="104.2" data-last="2026-08" data-kind="game" data-sound="snd/tangram.mp3" data-draw="tangram" data-next="play"><h2>tangram</h2><p class="y">browser game</p><p>Seven pieces.</p><iframe data-src="../tangram.html" title="tangram"></iframe></article>
+<article id="life" data-mhz="104.9" data-last="2026-08" data-kind="game" data-sound="snd/life.mp3" data-draw="life" data-next="play"><h2>life</h2><p class="y">browser game</p><p>One generation, one beat.</p><iframe data-src="../life.html" title="life"></iframe></article>
+<article id="bounce" data-mhz="105.6" data-last="2026-08" data-kind="game" data-sound="snd/bounce.mp3" data-draw="bounce"><h2>bounce</h2><p class="y">browser game</p><p>Seventy bricks, seven modes.</p><iframe data-src="../bounce.html" title="bounce"></iframe></article>
+</main>
+<div id="seek" hidden><button id="zero" aria-label="From the beginning">|&lsaquo;</button><input id="pos" type="range" min="0" max="60" value="0" aria-label="Position in the recording"><span id="at"></span></div>
+<div id="bar"></div></section>
+</div>
+<style>
+#menu{position:fixed;inset:52px auto 0 0;width:min(320px,86vw);background:#0b0b0b;border-right:1px solid var(--line);overflow-y:auto;padding:8px 0 40px;z-index:5}
+.menu #menu{display:block}
+#menu h2{font-size:14px;font-weight:400;color:var(--dim);margin:18px 16px 4px}
+#menu a{display:flex;gap:12px;padding:9px 16px;text-decoration:none;line-height:1.35}#menu a b{font-weight:400;width:5ch;flex:none;color:#ff777b}#menu a:hover b{color:inherit}
+#menu a.sub{padding-left:32px;color:#c9c9c9}#menu a.sub:hover{color:#000}
+#menu p{padding:0 16px;margin:4px 0 8px;font-size:15px}
+@media(min-width:900px){#panel{height:168px}.menu #rx{margin-left:300px}#menu{width:300px;top:0}.menu #mb{visibility:visible}.open #rx{grid-template-rows:52px 18% 30px 16% minmax(0,1fr)}main,#text{padding-inline:28px}}
+</style>
+<nav id="menu" aria-label="All stations"><div id="list"></div><h2>about</h2><p>Italian sound artist, improviser, curator and educator, born in Erice, Sicily, in 1991.</p><a href="../about.html">biography, english</a><a href="../about-it.html">biografia, italiano</a><a href="https://vimeo.com/aldoesse">vimeo</a><a href="https://soundcloud.com/aldoesse">soundcloud</a><p>aldo.scarpitta@gmail.com</p></nav>
+<script src="signals.js"></script>
+<script src="radio.js"></script>
+</body></html>
