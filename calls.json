@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:03.741Z",
+  "updated": "2026-12-30T14:49:09.032Z",
   "calls": [
     {
       "id": 4,
@@ -654,6 +654,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-4ae0d04452",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642149030,
+      "title": "EU-COM-E Open Arts — Call for Participatory Art Projects",
+      "org": "Open Arts / EU-COM-E (European Circular Online Museum, Engaging in Communities)",
+      "deadline": "2027-01-20",
+      "status": "curious",
+      "url": "https://circularmuseum.eu/eu-com-e-open-arts-call/",
+      "notes": "Proposta scraper 2026-12-28\nresidency · WILD:CARE / Æ (pratica partecipativa)\nMoney: Viaggio da aeroporto europeo e alloggio per una Open Arts Experience di circa 5 giorni (set–nov 2027) entro i limiti degli organizzatori; secondo On the Move valore 1.000–2.000 EUR più fino a 600 EUR di produzione (importi: dato solo da aggregatore).\nEligibility: 18+, individui o collettivi, nessuna restrizione di nazionalità; nessuna quota di iscrizione. PASS.\nSforzo basso — Form online breve (profilo, titolo provvisorio, descrizione breve, foto); 18 shortlist passano a coaching obbligatorio (almeno un workshop) e proposta dettagliata; risultati entro 20 luglio 2027.",
+      "fit": "High — Bando centrato su arte come strumento di connessione e partecipazione con una comunità attiva, con host in Germania, Francia o Italia e presentazione finale a Berlino: risponde direttamente alla pratica partecipativa e ai legami con Berlino.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-a3d909b713",
       "proposedOn": "2026-12-30"
     }
   ],
