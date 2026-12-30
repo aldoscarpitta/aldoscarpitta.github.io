@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:50.359Z",
+  "updated": "2026-12-30T14:49:53.023Z",
   "calls": [
     {
       "id": 4,
@@ -858,6 +858,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-db8b182ce7",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642193022,
+      "title": "minus20degree 2028 — Open Call 'Loop / Endlosseil' (Flachau)",
+      "org": "minus20degree (m20d)",
+      "deadline": "2027-02-20",
+      "status": "curious",
+      "url": "https://www.m20d.eu/open-call-2028",
+      "notes": "Proposta scraper 2026-12-28\nsite-specific · Site-specific listening works / FM-transmission installation\nMoney: 2.000 EUR fee, 2.000 EUR produzione, 400 EUR viaggio, alloggio fino a 6 notti in mostra più una settimana di residenza a Flachau.\nEligibility: Individui, coppie, collettivi di ogni fase di carriera e disciplina, internazionali benvenuti; nessuna quota menzionata. PASS.\nSforzo medio — Un PDF via form (descrizioni 150/500 parole, visualizzazioni, budget, CV); la pagina riporta sia 20 feb 2027 sia 20 feb 2025, data da confermare (Q&A online 22 gen 2027); mostra 28–30 gen 2028 all'aperto in inverno.",
+      "fit": "Medium — Biennale all'aperto in montagna che chiede opere sul tempo come parametro, la ripetizione e nuovi approcci al paesaggio: un'installazione sonora/di trasmissione in loop risponde bene al tema.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": true,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-4155b04a91",
       "proposedOn": "2026-12-30"
     }
   ],
