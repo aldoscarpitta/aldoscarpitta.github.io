@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:37.360Z",
+  "updated": "2026-12-30T14:49:39.891Z",
   "calls": [
     {
       "id": 4,
@@ -773,6 +773,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-e4dc09dce7",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642179888,
+      "title": "NAF Summer Residency 2027 at Drugelių stotis (Nida, Curonian Spit)",
+      "org": "Nida Art Foundation (Nidos meno fondas)",
+      "deadline": "2027-01-31",
+      "status": "curious",
+      "url": "https://drugeliustotis.lt/atviras-kvietimas/",
+      "notes": "Proposta scraper 2026-12-28\nresidency · Site-specific listening works / pratica partecipativa\nMoney: Fee per artista (importo non ancora indicato), rimborso viaggio, stanza privata, studio condiviso, budget di produzione concordato.\nEligibility: Artisti professionisti lituani e internazionali, individui/duo/piccoli collettivi; nessuna quota menzionata. Durata minima 3 mesi (15 mag–31 ago) da verificare rispetto agli impegni.\nSforzo medio — Form online in inglese: portfolio, CV, idea legata a Nida e comunità, piano di lavoro; 12 selezionati, esiti entro 20 feb 2027; pagina form indica anche opzioni di 3–4 settimane, da chiarire con hi@naf.lt.",
+      "fit": "Medium — Residenza estiva per arte contemporanea, suono, installazione e arte ambientale, con progetto legato a Nida e alla comunità locale e presentazione al festival di Nida (28 lug–2 ago 2027, a cura di João Laia).",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-97254fb386",
       "proposedOn": "2026-12-30"
     }
   ],
