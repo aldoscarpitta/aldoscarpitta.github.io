@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:47.727Z",
+  "updated": "2026-12-30T14:49:50.359Z",
   "calls": [
     {
       "id": 4,
@@ -841,6 +841,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-4c11321e88",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642190357,
+      "title": "Planetary Transitions 2027 — Potsdam Artist Residency (f_m_x)",
+      "org": "DAAD Artists-in-Berlin Program, Città di Potsdam, RIFS at GFZ",
+      "deadline": "2027-02-07",
+      "status": "curious",
+      "url": "https://www.rifs-potsdam.de/en/node/12558",
+      "notes": "Proposta scraper 2026-12-28\nresidency · Site-specific listening works / ricerca (field recording, idrofoni)\nMoney: 2.500 EUR/mese per 4–6 mesi da metà 2027, forfait viaggio A/R, fino a 5.000 EUR di supporto alloggio, assistenza visti.\nEligibility: Artisti internazionali di ogni disciplina (musica inclusa), inglese richiesto, nessun limite d'età o residenza indicato; nessuna quota menzionata. PASS.\nSforzo alto — Form inglese + PDF: summary sheet su template, lettera motivazionale (max 2 pp.) che nomina un gruppo di ricerca RIFS, CV, portfolio (20 pp.), proposta (10 pp.); uso di AI ammesso solo per correzione linguistica.",
+      "fit": "High — Residenza di ricerca art-sostenibilità dentro un istituto di ricerca (clima, oceani, diritti della natura) con presentazione pubblica, co-promossa dal DAAD: la pratica con idrofoni e field recording e la traiettoria verso il DAAD la rendono molto pertinente.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-db8b182ce7",
       "proposedOn": "2026-12-30"
     }
   ],
