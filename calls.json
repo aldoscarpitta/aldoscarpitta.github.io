@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:56.076Z",
+  "updated": "2026-12-30T14:50:02.597Z",
   "calls": [
     {
       "id": 4,
@@ -254,21 +254,6 @@
           "outcome": "skipped"
         }
       ]
-    },
-    {
-      "id": 1792173431018,
-      "title": "Art Prize | G & A Mamidakis Foundation",
-      "org": "",
-      "deadline": "2026-12-30",
-      "status": "curious",
-      "url": "https://gnamamidakisfoundation.org/en/vraveio-technis/",
-      "notes": "",
-      "fit": "",
-      "lockedUntil": null,
-      "lockNote": "",
-      "dateApprox": false,
-      "recurs": null,
-      "history": []
     },
     {
       "id": 1792173554621,
