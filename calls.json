@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:35.074Z",
+  "updated": "2026-12-30T14:49:37.360Z",
   "calls": [
     {
       "id": 4,
@@ -756,6 +756,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-462012b91c",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642177358,
+      "title": "iii Development Residency — autunno 2027 (Den Haag)",
+      "org": "iii — instrument inventors initiative",
+      "deadline": "2027-01-31",
+      "status": "curious",
+      "url": "https://instrumentinventors.org/post/iii-development-residency-autumn-2027/",
+      "notes": "Proposta scraper 2026-12-28\nresidency · FM / transmission installation\nMoney: Alloggio e budget di viaggio per i residenti internazionali (dato solo da aggregatore: TransArtists); compenso/onorario non indicato.\nEligibility: Requisiti di età/nazionalità non indicati sulla pagina dell'organizzatore; due progetti selezionati per un mese tra il 30 ago e il 30 nov 2027.\nSforzo medio — proposta via form online (scritta o video); la pagina iii non riporta condizioni economiche né eventuali tasse: verificare nel form prima di candidarsi. Scadenza 23:59 CEST, esiti entro marzo 2027.",
+      "fit": "Medium — Residenza di sviluppo per strumenti, dispositivi sonori e installazioni: adatta al lavoro con piano a contatto, trasduttori, FM e allo strumento per fontanelle.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-e4dc09dce7",
       "proposedOn": "2026-12-30"
     }
   ],
