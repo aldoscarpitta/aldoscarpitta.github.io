@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:28.828Z",
+  "updated": "2026-12-30T14:49:31.891Z",
   "calls": [
     {
       "id": 4,
@@ -722,6 +722,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-149757e1ef",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642171888,
+      "title": "EIT Culture & Creativity — Resilience Roadmaps, finanziamento progetti pilota con le comunità",
+      "org": "EIT Culture & Creativity",
+      "deadline": "2027-01-25",
+      "status": "curious",
+      "url": "https://eit-culture-creativity.eu/your-opportunities/calls-funding/resilience-roadmaps",
+      "notes": "Proposta scraper 2026-12-21\ngrant · Codesign X / pratica partecipativa (strand Community Cohesion)\nMoney: Nessuna quota indicata. Fino a 127.500 € per progetto, fino al 100% dei costi ammissibili; 10 progetti finanziati.\nEligibility: Solo consorzi di 2–4 enti giuridici: un'organizzazione culturale/creativa capofila e almeno un ente pubblico. Non accessibile come individuo: percorso tramite Codesign X (ex Co-design Toscana) o TAB ETS come capofila, con un Comune come ente pubblico.\nSforzo alto — consorzio con ente pubblico, Part B, budget Excel, Gantt, CV e video di 3 minuti in inglese in cinque settimane, a cavallo delle feste. Scadenza 17:00 CET. Ha senso solo se Codesign X o TAB vogliono guidarlo; altrimenti lasciar perdere.",
+      "fit": "Medium — Progetti pilota di 18 mesi con una comunità di almeno 65 partecipanti e un ente pubblico, filoni Intergenerational Fairness, Climate Justice o Community Cohesion: è esattamente il formato dei processi partecipativi e di co-design, ma va costruito come consorzio.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-6e7304e641",
       "proposedOn": "2026-12-30"
     }
   ],
