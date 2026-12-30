@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:18.858Z",
+  "updated": "2026-12-30T14:49:24.307Z",
   "calls": [
     {
       "id": 4,
@@ -688,6 +688,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-7b7d6913a4",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642164305,
+      "title": "Murmures — appel à projet création sonore, Cour Saint-Benoît (Fontevraud x Trempo)",
+      "org": "Abbaye royale de Fontevraud con Trempo (Nantes)",
+      "deadline": "2027-01-22",
+      "status": "curious",
+      "url": "https://www.fontevraud.fr/residence/appel-a-projet-murmures/",
+      "notes": "Proposta scraper 2026-12-28\nsite-specific · Site-specific listening works\nMoney: 3.000 EUR (1.500 cessione diritti + 1.500 creazione), 500 EUR per diem, viaggio fino a 500 EUR, budget tecnico 2.000 EUR, alloggio all'abbazia per circa un mese (mar–ott 2027, escluso agosto).\nEligibility: Non indicata sulla pagina (nessun requisito di nazionalità, residenza o SIRET dichiarato); nessuna quota indicata.\nSforzo medio — Un solo PDF max 4 MB (CV, lettera motivazionale, nota d'intenzione, progetti, link) via email a e.baby@fontevraud.fr e josselin@trempo.com; bando in francese, conviene scrivere in francese; inaugurazione 27 nov 2027, auto consigliata.",
+      "fit": "High — Commissione di un'installazione sonora site-specific in loop (max 10 min, fino a 8 tracce, sistema 8 diffusori fornito) per un cortile monumentale, ispirata alle campane de 'La Ronde': perfettamente nel campo dell'ascolto site-specific e della diffusione multicanale.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-2b9ed7f5f5",
       "proposedOn": "2026-12-30"
     }
   ],
