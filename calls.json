@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:50:14.811Z",
+  "updated": "2026-12-30T14:50:17.640Z",
   "calls": [
     {
       "id": 4,
@@ -262,21 +262,6 @@
       "deadline": "2027-01-08",
       "status": "curious",
       "url": "https://thenightwith.com/2026/09/24/call-for-audio-and-audiovisual-works/",
-      "notes": "",
-      "fit": "",
-      "lockedUntil": null,
-      "lockNote": "",
-      "dateApprox": false,
-      "recurs": null,
-      "history": []
-    },
-    {
-      "id": 1792948585233,
-      "title": "Kiruna 2029 European Capital of Culture: Artistic Projects and Early Ideas (Sweden) | On the Move",
-      "org": "",
-      "deadline": "2026-12-31",
-      "status": "curious",
-      "url": "https://on-the-move.org/news/kiruna-2029-european-capital-culture-artistic-projects-and-early-ideas-sweden",
       "notes": "",
       "fit": "",
       "lockedUntil": null,
