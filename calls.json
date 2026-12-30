@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:31.891Z",
+  "updated": "2026-12-30T14:49:35.074Z",
   "calls": [
     {
       "id": 4,
@@ -739,6 +739,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-6e7304e641",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642175072,
+      "title": "AHRC Doctoral Landscape Award — PhD finanziati, University of Brighton (ingresso ott. 2027)",
+      "org": "University of Brighton — Doctoral College",
+      "deadline": "2027-01-31",
+      "status": "curious",
+      "url": "https://www.brighton.ac.uk/research/postgraduate-research-degrees/funding-opportunities-and-studentships/funded-phds-ahrc-landscape-award.aspx",
+      "notes": "Proposta scraper 2026-12-28\ngrant · practice development\nMoney: Stipendio UKRI esentasse (21.805 £/anno 2026-27), tasse al livello Home e fondi per ricerca/formazione; la copertura della differenza per studenti internazionali non è chiara (VERIFY).\nEligibility: VERIFY: normalmente richiesto un master o equivalente (Aldo ha il ProPart IUAV in corso, nessun diploma di Conservatorio); requisiti AHRC per internazionali, full-time aperto agli internazionali; obbligo di risiedere nel Regno Unito; IELTS 7.0 (7.0 writing) salvo esenzioni.\nSforzo alto — prima bisogna trovare un supervisore (niente candidature speculative), poi proposta di 2.000 parole e due referenze recenti di cui una accademica; colloqui inizio aprile 2027.",
+      "fit": "Medium — Il bando accoglie esplicitamente metodi partecipativi, co-produzione, pratica socialmente impegnata e practice-based, con esempi di progetti di co-design e di ascolto (Whitehawk): coerente con Playground/WILD:CARE come ricerca dottorale.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-462012b91c",
       "proposedOn": "2026-12-30"
     }
   ],
