@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-30T14:49:53.023Z",
+  "updated": "2026-12-30T14:49:56.076Z",
   "calls": [
     {
       "id": 4,
@@ -875,6 +875,23 @@
       "recurs": null,
       "history": [],
       "cid": "oc-4155b04a91",
+      "proposedOn": "2026-12-30"
+    },
+    {
+      "id": 1798642196072,
+      "title": "Tramontana Network — Artist Residencies at Digital Archives 2027",
+      "org": "Réseau Tramontana (Creative Europe Tramontana IV)",
+      "deadline": "2027-02-28",
+      "status": "curious",
+      "url": "https://www.re-tramontana.org/open-call-artist-residencies-at-digital-archives-2027/",
+      "notes": "Proposta scraper 2026-12-28\nresidency · Cialoma / Site-specific listening works\nMoney: 500 EUR lordi, accompagnamento del network e presentazione pubblica (in presenza o online).\nEligibility: Artisti residenti in Europa; nessun limite d'età; nessuna quota. PASS.\nSforzo basso — Email a info@re-tramontana.org con dati, descrizione progetto (max 7.500 battute), CV/bio con link; lavoro online apr–ago 2027.",
+      "fit": "Medium — Residenza online su archivi sonori e audiovisivi di comunità montane (incluso Abruzzo Digital Archive) su transumanza, culture dell'acqua, paesaggi: affine al lavoro su canti di lavoro e memoria orale di Cialoma e al field recording.",
+      "lockedUntil": null,
+      "lockNote": "",
+      "dateApprox": false,
+      "recurs": null,
+      "history": [],
+      "cid": "oc-b043b3a727",
       "proposedOn": "2026-12-30"
     }
   ],
