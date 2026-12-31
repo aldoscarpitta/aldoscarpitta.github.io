@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-31T00:17:49.569Z",
+  "updated": "2026-12-31T00:18:16.360Z",
   "calls": [
     {
       "id": 4,
@@ -126,25 +126,6 @@
       "history": [],
       "lockedUntil": null,
       "lockNote": ""
-    },
-    {
-      "id": 1785542185028,
-      "title": "EMS Stockholm — Artist in Residence",
-      "org": "Elektronmusikstudion, Stockholm",
-      "deadline": "2027-01-31",
-      "status": "interested",
-      "recurs": {
-        "type": "window",
-        "pattern": "opens 1 Dec",
-        "opensDate": "2026-12-01"
-      },
-      "dateApprox": true,
-      "fit": "Fee-free, studio access only — no fee, no subsistence. Value is the studio, budget the travel separately.",
-      "notes": "Fee-free, studio only. Closing date approximate — confirm when the cycle opens.",
-      "history": [],
-      "lockedUntil": null,
-      "lockNote": "",
-      "url": "https://elektronmusikstudion.se/en/our-studios/ems-artist-in-residence-program/"
     },
     {
       "id": 1785542185030,
