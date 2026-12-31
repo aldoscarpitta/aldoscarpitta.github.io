@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-31T00:17:15.214Z",
+  "updated": "2026-12-31T00:17:36.884Z",
   "calls": [
     {
       "id": 4,
@@ -454,21 +454,6 @@
       "deadline": "2026-12-31",
       "status": "interested",
       "url": "https://elektronmusikstudion.se/en/our-studios/ems-artist-in-residence-program/",
-      "notes": "",
-      "fit": "",
-      "lockedUntil": null,
-      "lockNote": "",
-      "dateApprox": false,
-      "recurs": null,
-      "history": []
-    },
-    {
-      "id": 1797351589843,
-      "title": "Residency 2027 - ligeti center",
-      "org": "",
-      "deadline": "2027-01-09",
-      "status": "curious",
-      "url": "https://ligeti-zentrum.de/residency-2027/",
       "notes": "",
       "fit": "",
       "lockedUntil": null,
