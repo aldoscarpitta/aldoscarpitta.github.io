@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-31T00:17:36.884Z",
+  "updated": "2026-12-31T00:17:49.569Z",
   "calls": [
     {
       "id": 4,
@@ -454,21 +454,6 @@
       "deadline": "2026-12-31",
       "status": "interested",
       "url": "https://elektronmusikstudion.se/en/our-studios/ems-artist-in-residence-program/",
-      "notes": "",
-      "fit": "",
-      "lockedUntil": null,
-      "lockNote": "",
-      "dateApprox": false,
-      "recurs": null,
-      "history": []
-    },
-    {
-      "id": 1797352251844,
-      "title": "Open Call IRIS | Casa degli Artisti - Milano",
-      "org": "",
-      "deadline": "2027-01-11",
-      "status": "interested",
-      "url": "https://www.casadegliartisti.org/open-call/iris-pratiche-della-relazione/",
       "notes": "",
       "fit": "",
       "lockedUntil": null,
