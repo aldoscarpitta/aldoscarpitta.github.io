@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "updated": "2026-12-31T00:18:16.360Z",
+  "updated": "2026-12-31T19:48:07.711Z",
   "calls": [
     {
       "id": 4,
@@ -433,7 +433,7 @@
       "title": "EMS Artist-in-Residence programme - Elektronmusikstudion",
       "org": "",
       "deadline": "2026-12-31",
-      "status": "interested",
+      "status": "applied",
       "url": "https://elektronmusikstudion.se/en/our-studios/ems-artist-in-residence-program/",
       "notes": "",
       "fit": "",
